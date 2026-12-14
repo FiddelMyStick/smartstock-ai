@@ -1,0 +1,421 @@
+{
+  "run_id": "marwa_sprint3_final",
+  "status": "success",
+  "stages": [
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "check_m5_sources",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:26:49.513008+00:00",
+      "inputs": {},
+      "outputs_before": {},
+      "source_files": {
+        "calendar.csv": 103469,
+        "sell_prices.csv": 203395785,
+        "sales_train_validation.csv": 120007726
+      },
+      "outputs_after": {},
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:26:49.513703+00:00",
+      "duration_seconds": 0.001
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "m5_to_bronze",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:26:50.615086+00:00",
+      "inputs": {},
+      "outputs_before": {
+        "bronze/batch_sales": {
+          "rows": 191300,
+          "delta_version": 5
+        }
+      },
+      "outputs_after": {
+        "bronze/batch_sales": {
+          "rows": 191300,
+          "delta_version": 6
+        }
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:27:19.501564+00:00",
+      "duration_seconds": 28.886
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "audit_bronze",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:27:20.681644+00:00",
+      "inputs": {
+        "bronze/batch_sales": {
+          "rows": 191300,
+          "delta_version": 6
+        }
+      },
+      "outputs_before": {},
+      "outputs_after": {},
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:27:35.680688+00:00",
+      "duration_seconds": 14.999
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "quality_and_silver",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:27:36.660240+00:00",
+      "inputs": {
+        "bronze/batch_sales": {
+          "rows": 191300,
+          "delta_version": 6
+        },
+        "bronze/stream_sales": {
+          "rows": 21,
+          "delta_version": 4
+        }
+      },
+      "outputs_before": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 4
+        },
+        "quarantine/sales": {
+          "rows": 1,
+          "delta_version": 8
+        }
+      },
+      "outputs_after": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 5
+        },
+        "quarantine/sales": {
+          "rows": 1,
+          "delta_version": 9
+        }
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:28:08.270105+00:00",
+      "duration_seconds": 31.61
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "audit_reconciliation",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:28:09.898653+00:00",
+      "inputs": {
+        "bronze/batch_sales": {
+          "rows": 191300,
+          "delta_version": 6
+        },
+        "bronze/stream_sales": {
+          "rows": 21,
+          "delta_version": 4
+        },
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 5
+        }
+      },
+      "outputs_before": {},
+      "outputs_after": {},
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:28:26.804027+00:00",
+      "duration_seconds": 16.905
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "build_gold",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:28:27.933416+00:00",
+      "inputs": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 5
+        }
+      },
+      "outputs_before": {
+        "gold/daily_sales": {
+          "rows": 191300,
+          "delta_version": 2
+        },
+        "gold/sales_cube": {
+          "rows": 7656,
+          "delta_version": 2
+        },
+        "gold/dim_product": {
+          "rows": 100,
+          "delta_version": 2
+        },
+        "gold/dim_store": {
+          "rows": 1,
+          "delta_version": 2
+        },
+        "gold/dim_category": {
+          "rows": 1,
+          "delta_version": 2
+        },
+        "gold/dim_calendar": {
+          "rows": 1913,
+          "delta_version": 2
+        }
+      },
+      "outputs_after": {
+        "gold/daily_sales": {
+          "rows": 191300,
+          "delta_version": 3
+        },
+        "gold/sales_cube": {
+          "rows": 7656,
+          "delta_version": 3
+        },
+        "gold/dim_product": {
+          "rows": 100,
+          "delta_version": 3
+        },
+        "gold/dim_store": {
+          "rows": 1,
+          "delta_version": 3
+        },
+        "gold/dim_category": {
+          "rows": 1,
+          "delta_version": 3
+        },
+        "gold/dim_calendar": {
+          "rows": 1913,
+          "delta_version": 3
+        }
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:28:50.621893+00:00",
+      "duration_seconds": 22.688
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "build_features",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:28:52.010034+00:00",
+      "inputs": {
+        "gold/daily_sales": {
+          "rows": 191300,
+          "delta_version": 3
+        }
+      },
+      "outputs_before": {
+        "gold/forecast_features": {
+          "rows": 191300,
+          "delta_version": 2
+        }
+      },
+      "outputs_after": {
+        "gold/forecast_features": {
+          "rows": 191300,
+          "delta_version": 3
+        }
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:29:08.035274+00:00",
+      "duration_seconds": 16.025
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "train_forecast",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:29:08.981246+00:00",
+      "inputs": {
+        "gold/forecast_features": {
+          "rows": 191300,
+          "delta_version": 3
+        }
+      },
+      "outputs_before": {
+        "gold/forecast_evaluation": {
+          "rows": 8400,
+          "delta_version": 2
+        },
+        "gold/forecast_next_day": {
+          "rows": 100,
+          "delta_version": 2
+        },
+        "gold/stock_risk": {
+          "rows": 100,
+          "delta_version": 2
+        }
+      },
+      "outputs_after": {
+        "gold/forecast_evaluation": {
+          "rows": 8400,
+          "delta_version": 3
+        },
+        "gold/forecast_next_day": {
+          "rows": 100,
+          "delta_version": 3
+        },
+        "gold/stock_risk": {
+          "rows": 100,
+          "delta_version": 3
+        }
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:29:42.332145+00:00",
+      "duration_seconds": 33.351
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "publish_replenishment",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:29:43.258644+00:00",
+      "inputs": {
+        "gold/daily_sales": {
+          "rows": 191300,
+          "delta_version": 3
+        },
+        "gold/stock_risk": {
+          "rows": 100,
+          "delta_version": 3
+        }
+      },
+      "outputs_before": {
+        "gold/replenishment_scenarios": {
+          "rows": 100,
+          "delta_version": 1
+        }
+      },
+      "outputs_after": {
+        "gold/replenishment_scenarios": {
+          "rows": 100,
+          "delta_version": 2
+        }
+      },
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:30:00.858772+00:00",
+      "duration_seconds": 17.6
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "audit_publication",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:30:02.239816+00:00",
+      "inputs": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 5
+        },
+        "gold/sales_cube": {
+          "rows": 7656,
+          "delta_version": 3
+        },
+        "gold/forecast_next_day": {
+          "rows": 100,
+          "delta_version": 3
+        },
+        "gold/stock_risk": {
+          "rows": 100,
+          "delta_version": 3
+        }
+      },
+      "outputs_before": {},
+      "outputs_after": {},
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:30:19.251624+00:00",
+      "duration_seconds": 17.012
+    },
+    {
+      "run_id": "marwa_sprint3_final",
+      "task_id": "publish_superset",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:30:20.323208+00:00",
+      "inputs": {
+        "gold/daily_sales": {
+          "rows": 191300,
+          "delta_version": 3
+        },
+        "gold/forecast_evaluation": {
+          "rows": 8400,
+          "delta_version": 3
+        },
+        "gold/stock_risk": {
+          "rows": 100,
+          "delta_version": 3
+        },
+        "gold/replenishment_scenarios": {
+          "rows": 100,
+          "delta_version": 2
+        }
+      },
+      "outputs_before": {},
+      "outputs_after": {},
+      "exit_code": 0,
+      "finished_at": "2026-12-13T11:30:37.400404+00:00",
+      "duration_seconds": 17.077
+    }
+  ],
+  "warehouse": {
+    "run_at_utc": "2026-12-13T11:30:18.518248+00:00",
+    "airflow_run_id": "marwa_sprint3_final",
+    "silver_rows": 191300,
+    "unique_events": 191300,
+    "units": 202130,
+    "series": 100,
+    "invalid_rows": 1,
+    "forecast_rows": 100,
+    "stock_is_simulated": true,
+    "risk_counts": {
+      "low": 37,
+      "high": 31,
+      "medium": 32
+    },
+    "selected_model": "random_forest",
+    "model_run_id": "63a7d390f36f47dc9b30b84addfe84f2",
+    "mlflow_model_artifact": "runs:/63a7d390f36f47dc9b30b84addfe84f2/spark_model",
+    "source_sha256": {
+      "sales_train_validation.csv": "f368e66ed1dbecb48b2cc8fc589bf68b3deddbbb36bf5c88b4d6d0a09b9b6724",
+      "calendar.csv": "d12b5914ef03e66649adf5dd9e996e6602251c22b7a6af8f1f7e3aa12f8860f5",
+      "sell_prices.csv": "9da3ad1f8b8ccacdbdc70612191dd375ec24a4ac6625c24b75b3bc60b0bed2ef"
+    },
+    "code_revision": "1f2a213eb6fa4ac8a0c8ee6fb9481a42ed87d707",
+    "source_code_sha256": {
+      "smartstock/__init__.py": "5413768093cf13d4f2ac068a2617173f52405c0bad0ab856dbc080b8bdbc6fbf",
+      "smartstock/dashboard/app.py": "21365e8aead9a90eeb9bebd61890a3c20a07bf5cc478a6ddd381ce975d94002c",
+      "smartstock/dashboard/inventory.py": "e7360c31c7ac75901e0603f40211cb9ffbb904e5fbda9eed3bc03fbabc072f25",
+      "smartstock/gold/audit.py": "bca1f296ed507efe3dfec017512a93ab4d20a1c70d2f4f0b51dc48ef1eb0a001",
+      "smartstock/gold/audit_stages.py": "647e026d2f1cb4ef5ea78d89bdbf183777968aa28661aca3db93114262bdafbe",
+      "smartstock/gold/build_gold.py": "01d920de91e000d473264fd4f59a075bf256f675ebac2f150258dc73365d9f14",
+      "smartstock/gold/replenishment.py": "bbd3f3af6b869a9d3c2d38ec0fd670b09dec5623124378fcdc7f534c192954a8",
+      "smartstock/ingestion/__init__.py": "a16b1de7b66f59240d54873a369cb9bbf6b8b34553724aa82ed40a9edc053c91",
+      "smartstock/ingestion/m5_to_bronze.py": "98173a6c061f9d6a71ce996d25534a7836d7bc0d4d2d0a20bd30a27e401a36c9",
+      "smartstock/ml/train_forecast.py": "49e1c4fbda5bd99ff50cabad4e74d9543ced54cbcb21730e0ec2515a1ae5fce7",
+      "smartstock/quality/__init__.py": "720e9ed2c088a3a8bcc361dbd65c60e9a554dddbc35cc18bbb5c587a454ba7fa",
+      "smartstock/quality/bronze_to_silver.py": "714f56faeffd9f9eb325bc047420370a22be383220b2b4b1428fb55ac52da830",
+      "smartstock/streaming/__init__.py": "11d740fa853604911199780d9533b742db82af1b1bb5eaeca3af9444cbaf09ab",
+      "smartstock/streaming/kafka_to_bronze.py": "c8e38c801e3482ebdddbf98f5c17e5935193338aee696fd6117846db8c93ee47"
+    },
+    "scope_stores": [
+      "CA_1"
+    ],
+    "scope_item_store_sha256": "7225e6f1e4b0b9be64deb9810df32bbf55a99fad8e384499aa75148160601a64",
+    "training_cutoff": "2016-04-24",
+    "selection_metric": "validation_mae",
+    "held_out_mae": 1.14478936091285,
+    "forecast_date": "2016-04-25"
+  },
+  "superset": {
+    "run_id": "marwa_sprint3_final",
+    "table_rows_before": {
+      "daily_sales": 191300,
+      "forecast_evaluation": 8400,
+      "stock_risk": 100
+    },
+    "table_rows_after": {
+      "daily_sales": 191300,
+      "forecast_evaluation": 8400,
+      "stock_risk": 100
+    },
+    "reader_view_rows": {
+      "sales_overview": 1913,
+      "products": 27400,
+      "forecast_accuracy": 84,
+      "simulated_inventory": 100
+    },
+    "superset_health": "ok"
+  }
+}

@@ -1,0 +1,2121 @@
+{
+  "source_sha256": {
+    "sales_train_validation.csv": "f368e66ed1dbecb48b2cc8fc589bf68b3deddbbb36bf5c88b4d6d0a09b9b6724",
+    "sales_train_evaluation.csv": "4b4a47c44c38380d2a9168216fea8c9ff2f31b1ddb772f8a0995952a038b8aa0",
+    "calendar.csv": "d12b5914ef03e66649adf5dd9e996e6602251c22b7a6af8f1f7e3aa12f8860f5",
+    "sell_prices.csv": "9da3ad1f8b8ccacdbdc70612191dd375ec24a4ac6625c24b75b3bc60b0bed2ef",
+    "sample_submission.csv": "eb7597afbec367475ef25dc6dbbc009b8faa47fa2107252c72a029e3cdf72343"
+  },
+  "code_revision": "d28fe9a0aed7411d6436dac68cea6e9e72121544",
+  "benchmark_code_sha256": "2eca2d8260d5d9446f09e285c72ac4ae6bbb99f51bc909cab530758272e5fd5e",
+  "series": 30490,
+  "hierarchy_series": 42840,
+  "horizon": 28,
+  "folds": {
+    "1857": {
+      "first_target_day": 1858,
+      "last_target_day": 1885,
+      "models": {
+        "naive_7": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.6581507193057329,
+              "mae": 3227.1071428571427,
+              "wape": 0.07683150704849298,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.7091436389929693,
+              "mae": 1248.5833333333333,
+              "wape": 0.08917944300792387,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.8158463138199575,
+              "mae": 415.10357142857146,
+              "wape": 0.09882855313515301,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.7453068177382847,
+              "mae": 1283.6785714285713,
+              "wape": 0.09168610291760589,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.84715260712167,
+              "mae": 583.719387755102,
+              "wape": 0.09728102225468446,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.7990745499451215,
+              "mae": 497.79761904761904,
+              "wape": 0.1066648413738333,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.8815693236595905,
+              "mae": 233.1173469387755,
+              "wape": 0.11655203317498068,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.91068202672551,
+              "mae": 173.43928571428572,
+              "wape": 0.12387814639812188,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.9762014301601974,
+              "mae": 84.87397959183673,
+              "wape": 0.1414485739332878,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 1.091367254937691,
+              "mae": 5.353663964765966,
+              "wape": 0.3886283689619724,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 1.1116353879023713,
+              "mae": 2.6611652532446235,
+              "wape": 0.579530758026541,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 1.121138174721139,
+              "mae": 1.210618235487045,
+              "wape": 0.8788011227251509,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1105772.0,
+              "bias_units": -70295.0,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.8889390204191864
+        },
+        "naive_28": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.6759137326980066,
+              "mae": 3090.6071428571427,
+              "wape": 0.07358169219950904,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.7395173139504752,
+              "mae": 1180.797619047619,
+              "wape": 0.08433788211045799,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.8356271750075526,
+              "mae": 419.94642857142856,
+              "wape": 0.09998154867027134,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.7381976969823458,
+              "mae": 1121.654761904762,
+              "wape": 0.0801136329817944,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.8082614112370368,
+              "mae": 539.5969387755102,
+              "wape": 0.08992769969738118,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.8156544772972744,
+              "mae": 455.4563492063492,
+              "wape": 0.09759222901416331,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.8795450324130224,
+              "mae": 222.37585034013605,
+              "wape": 0.11118159084473929,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.9189391476999405,
+              "mae": 168.00595238095238,
+              "wape": 0.1199974151132546,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.9856330515030254,
+              "mae": 84.31377551020408,
+              "wape": 0.1405149536548513,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 1.1999664908893437,
+              "mae": 5.786991050930047,
+              "wape": 0.420084059836727,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 1.208812140980539,
+              "mae": 2.830057473957113,
+              "wape": 0.6163109754801385,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 1.203584128442779,
+              "mae": 1.2711298786487373,
+              "wape": 0.9227271915630657,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1175668.0,
+              "bias_units": -399.0,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.9174709832584451
+        },
+        "linear_regression": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.7725013122150093,
+              "mae": 3892.2570874414273,
+              "wape": 0.09266750826981793,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.8257160171123961,
+              "mae": 1532.052063770947,
+              "wape": 0.10942605596174329,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.9224005640469842,
+              "mae": 534.6656446173787,
+              "wape": 0.12729409165707908,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.9748658001330364,
+              "mae": 1579.654053661795,
+              "wape": 0.11282600439225891,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 1.0787640028170153,
+              "mae": 765.104080719303,
+              "wape": 0.12751008218152826,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 1.0056368595663912,
+              "mae": 604.6042577938902,
+              "wape": 0.12955067437829673,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 1.0914221214394146,
+              "mae": 289.4320588982632,
+              "wape": 0.14470778504301096,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 1.05689203258143,
+              "mae": 215.15647769449723,
+              "wape": 0.15367444309157358,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 1.1151150235581313,
+              "mae": 103.41575043301802,
+              "wape": 0.17234976480822548,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.9683924964201854,
+              "mae": 5.01852559397732,
+              "wape": 0.3643003051773681,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.918472228982492,
+              "mae": 2.356382320922916,
+              "wape": 0.5131571708971459,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8782792027891877,
+              "mae": 1.089725892413192,
+              "wape": 0.7910440381976455,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1262886.701644957,
+              "bias_units": 86819.70164495707,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.9673714718051393
+        },
+        "random_forest": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.919401581949197,
+              "mae": 4565.898831362969,
+              "wape": 0.10870568367122208,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.9203521871753436,
+              "mae": 1640.0596384893038,
+              "wape": 0.11714044321718195,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.9872089966797905,
+              "mae": 540.5004134996794,
+              "wape": 0.12868324319950328,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 1.0815730689459553,
+              "mae": 1650.4978118255913,
+              "wape": 0.11788598455134755,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 1.1491677825264086,
+              "mae": 773.0502656988838,
+              "wape": 0.12883437089637004,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 1.0707747860609154,
+              "mae": 622.0651169736086,
+              "wape": 0.13329207390169895,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 1.1172454318711773,
+              "mae": 287.4714749919276,
+              "wape": 0.14372754893662812,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 1.0871357695067305,
+              "mae": 210.32652485634068,
+              "wape": 0.1502246733216102,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 1.1077775506533525,
+              "mae": 98.75775700417746,
+              "wape": 0.1645868846997559,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.9379356769471486,
+              "mae": 4.8995041225449985,
+              "wape": 0.35566040535948346,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.9035741169214208,
+              "mae": 2.3381236578474587,
+              "wape": 0.5091809214553761,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8757268229998099,
+              "mae": 1.0966606211299048,
+              "wape": 0.7960780342200082,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1295658.431004569,
+              "bias_units": 119591.43100456893,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 1.0131561476864377
+        },
+        "gradient_boosting": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 1.1100917240247272,
+              "mae": 5930.59511863693,
+              "wape": 0.14119660131764097,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 1.0766767714392245,
+              "mae": 2013.765746771358,
+              "wape": 0.14383221596116044,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 1.1195573339096216,
+              "mae": 642.7362100333108,
+              "wape": 0.1530237127725946,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 1.209133865438372,
+              "mae": 2041.623403118613,
+              "wape": 0.14582193519753847,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 1.2405888572231825,
+              "mae": 914.2742196230066,
+              "wape": 0.1523703556396951,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 1.1560164322489093,
+              "mae": 710.1517528697464,
+              "wape": 0.15216670625327985,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 1.1710215526092982,
+              "mae": 320.7089939847728,
+              "wape": 0.1603453616699103,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 1.1465511435262936,
+              "mae": 229.67187214678685,
+              "wape": 0.16404199131792743,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 1.147233102208683,
+              "mae": 106.80986986937837,
+              "wape": 0.17800630826643518,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.9580000085005161,
+              "mae": 5.062666656285148,
+              "wape": 0.3675045535504148,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.9219206810546445,
+              "mae": 2.390694457968946,
+              "wape": 0.5206294384564609,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8911025233267394,
+              "mae": 1.1146943887602856,
+              "wape": 0.8091689449431292,
+              "zero_scale": 0,
+              "actual_units": 1176067,
+              "forecast_units": 1342123.663321834,
+              "bias_units": 166056.66332183406,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 1.0956578329591842
+        }
+      },
+      "missing_future_price_cells": 0
+    },
+    "1885": {
+      "first_target_day": 1886,
+      "last_target_day": 1913,
+      "models": {
+        "naive_7": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.667678997574433,
+              "mae": 3231.1428571428573,
+              "wape": 0.07643630673878404,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.7244836112851053,
+              "mae": 1241.2619047619048,
+              "wape": 0.08809032582927377,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.8251818236756371,
+              "mae": 454.2214285714286,
+              "wape": 0.10745117123145317,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.7542532022078976,
+              "mae": 1237.952380952381,
+              "wape": 0.08785545434115168,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.9738237646674021,
+              "mae": 661.3571428571429,
+              "wape": 0.10951601265940424,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.8347238635786556,
+              "mae": 515.952380952381,
+              "wape": 0.10984888807782188,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.9843901163806816,
+              "mae": 258.9625850340136,
+              "wape": 0.12864705574226995,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.9205131063107238,
+              "mae": 186.5,
+              "wape": 0.13235599758707564,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 1.0289555135633661,
+              "mae": 95.23673469387755,
+              "wape": 0.15770522107490034,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 1.114270006621717,
+              "mae": 5.5053881834793605,
+              "wape": 0.39708995915939665,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 1.1192140106664863,
+              "mae": 2.705422542910244,
+              "wape": 0.585406200945231,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 1.1258879978944862,
+              "mae": 1.2323548704493277,
+              "wape": 0.8888669224907192,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1149832.0,
+              "bias_units": -33794.0,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.9227813345355492
+        },
+        "naive_28": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.5207877156995256,
+              "mae": 2435.535714285714,
+              "wape": 0.057615327814698226,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.6121791481954085,
+              "mae": 984.3690476190476,
+              "wape": 0.06985906020989738,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.730470816517402,
+              "mae": 358.44642857142856,
+              "wape": 0.08479452124235189,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.5886467652915341,
+              "mae": 889.5119047619048,
+              "wape": 0.06312720403235482,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.6689050544668909,
+              "mae": 442.0561224489796,
+              "wape": 0.07320133217756285,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.6895320057307388,
+              "mae": 397.281746031746,
+              "wape": 0.08458330587533562,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.7572469053030257,
+              "mae": 195.14115646258503,
+              "wape": 0.09694193943019164,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.8066229252750494,
+              "mae": 149.23690476190475,
+              "wape": 0.10591098877517054,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.8743299690039327,
+              "mae": 76.03724489795918,
+              "wape": 0.12591223917014327,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 1.1261500778308504,
+              "mae": 5.513810148526449,
+              "wape": 0.3976974145549354,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 1.1496337472805493,
+              "mae": 2.753545268550188,
+              "wape": 0.5958191185391332,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 1.16429677339708,
+              "mae": 1.2580225366630746,
+              "wape": 0.9073803718404293,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1176067.0,
+              "bias_units": -7559.0,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.8074001586659989
+        },
+        "linear_regression": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.677786495689341,
+              "mae": 3490.351369678974,
+              "wape": 0.08256817470299847,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.7397107136223997,
+              "mae": 1359.2248002347492,
+              "wape": 0.09646195945317096,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.8461544096541809,
+              "mae": 493.4193806895188,
+              "wape": 0.11672388625551083,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.8163941150903081,
+              "mae": 1406.101706487792,
+              "wape": 0.09978873676733573,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.9637399643013541,
+              "mae": 747.0319965956162,
+              "wape": 0.1237031556697308,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.8638344182098292,
+              "mae": 549.2495062876316,
+              "wape": 0.11693801554247976,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.9823245476440937,
+              "mae": 276.44743200731114,
+              "wape": 0.13733315255012898,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.9310819601198603,
+              "mae": 194.99152211064384,
+              "wape": 0.1383822918497404,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 1.0020129313271804,
+              "mae": 96.80245651122259,
+              "wape": 0.1602979444199403,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.9517154348314186,
+              "mae": 4.887904718158697,
+              "wape": 0.35255241233180434,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.9065186810322586,
+              "mae": 2.3102137626360584,
+              "wape": 0.49988992133604426,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8693355228348095,
+              "mae": 1.0794346484133739,
+              "wape": 0.7785693690772808,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1261693.6374034882,
+              "bias_units": 78067.63740348816,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.8792174328630861
+        },
+        "random_forest": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.7076257789326642,
+              "mae": 3707.235098801487,
+              "wape": 0.08769880246500299,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.7400465006997043,
+              "mae": 1409.443358130376,
+              "wape": 0.10002588831518705,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.8135337481087521,
+              "mae": 482.1533687356261,
+              "wape": 0.11405878482390155,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.7885804311004223,
+              "mae": 1313.7390011568289,
+              "wape": 0.0932339067384238,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.8843086108147096,
+              "mae": 656.4868624211023,
+              "wape": 0.10870952905270419,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.8127734356197265,
+              "mae": 518.9668794689803,
+              "wape": 0.11049069015565985,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.8912865340836778,
+              "mae": 249.10820638046593,
+              "wape": 0.12375161187039992,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.8530984274498791,
+              "mae": 178.28957415392313,
+              "wape": 0.12652919274272062,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.8954077864029719,
+              "mae": 86.30108091181657,
+              "wape": 0.142908417512931,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.889100063204876,
+              "mae": 4.6358336700406975,
+              "wape": 0.33437115446831556,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.8787586614410313,
+              "mae": 2.2613307074592037,
+              "wape": 0.48931248170589475,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8665939611665522,
+              "mae": 1.0815735703948193,
+              "wape": 0.7801121203128902,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1278885.4525794517,
+              "bias_units": 95259.45257945172,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.8350928282520806
+        },
+        "gradient_boosting": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.886756942970796,
+              "mae": 4894.610239418772,
+              "wape": 0.11578749258948826,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.8635973233677818,
+              "mae": 1700.8028778342498,
+              "wape": 0.12070319656553419,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.8979956640495622,
+              "mae": 540.5561147719905,
+              "wape": 0.12787460915538973,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.9574701639766416,
+              "mae": 1667.730571255537,
+              "wape": 0.11835610909650945,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 1.021871320345219,
+              "mae": 785.8325823253966,
+              "wape": 0.13012825515473447,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.9198883001341842,
+              "mae": 584.0063690134668,
+              "wape": 0.12433792852758695,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.9869601957027603,
+              "mae": 280.1194615093223,
+              "wape": 0.13915733801680727,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.9257691243660533,
+              "mae": 195.18839737851937,
+              "wape": 0.13852201100512854,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.9622866600221955,
+              "mae": 93.5490514647066,
+              "wape": 0.154910538354873,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.9049258300462003,
+              "mae": 4.772300498264017,
+              "wape": 0.34421416742940397,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.8822992991955659,
+              "mae": 2.2999748079394102,
+              "wape": 0.4976743903143476,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8689011067277944,
+              "mae": 1.0949626519062656,
+              "wape": 0.7897693318543333,
+              "zero_scale": 0,
+              "actual_units": 1183626,
+              "forecast_units": 1319237.5480907639,
+              "bias_units": 135611.54809076386,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.9232268275753962
+        }
+      },
+      "missing_future_price_cells": 0
+    },
+    "1913": {
+      "first_target_day": 1914,
+      "last_target_day": 1941,
+      "models": {
+        "naive_7": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.751430066763917,
+              "mae": 3770.8571428571427,
+              "wape": 0.08571771865389799,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.7543958607318779,
+              "mae": 1296.7380952380952,
+              "wape": 0.08843090072448943,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.7993035007669702,
+              "mae": 427.89285714285717,
+              "wape": 0.09726700894002423,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.7620470815788278,
+              "mae": 1309.4761904761904,
+              "wape": 0.08929957361962194,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.8170857538278098,
+              "mae": 593.765306122449,
+              "wape": 0.09448076092498238,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.782982563152367,
+              "mae": 469.6666666666667,
+              "wape": 0.09608658801523669,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.8304363094381271,
+              "mae": 222.65986394557822,
+              "wape": 0.10628984123582115,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.8392626433925395,
+              "mae": 166.93333333333334,
+              "wape": 0.11383998882902893,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.891855435318454,
+              "mae": 83.00714285714285,
+              "wape": 0.13208211962681163,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 1.0322482502548378,
+              "mae": 5.251370472754533,
+              "wape": 0.3639658246222491,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 1.0749590962053288,
+              "mae": 2.6712817629511627,
+              "wape": 0.5554294491477263,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 1.10040186635901,
+              "mae": 1.2439722625685237,
+              "wape": 0.8621813918900049,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1141116.0,
+              "bias_units": -90648.0,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.8697007023158388
+        },
+        "naive_28": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.6288945410210012,
+              "mae": 3049.5,
+              "wape": 0.06932009703157423,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.6891539068341546,
+              "mae": 1190.7619047619048,
+              "wape": 0.08120386697451784,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.7485747935778589,
+              "mae": 401.85,
+              "wape": 0.09134704375188754,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.6565254493936004,
+              "mae": 1087.8333333333333,
+              "wape": 0.07418466524431629,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.7572840858686051,
+              "mae": 532.9081632653061,
+              "wape": 0.08479708775382297,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.7190524627941864,
+              "mae": 429.3015873015873,
+              "wape": 0.08782851260468726,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.8041589276839536,
+              "mae": 213.72448979591837,
+              "wape": 0.10202441376757236,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.7938262380455141,
+              "mae": 157.9,
+              "wape": 0.10767971786803317,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.875789588701985,
+              "mae": 81.48673469387755,
+              "wape": 0.12966282502167623,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 1.094111468219145,
+              "mae": 5.560207093660685,
+              "wape": 0.38537089897090676,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 1.128643599048114,
+              "mae": 2.7845507504412064,
+              "wape": 0.5789810385755713,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 1.1566964410527463,
+              "mae": 1.2840486342126225,
+              "wape": 0.8899578165947373,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1183626.0,
+              "bias_units": -48138.0,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.837725958520072
+        },
+        "linear_regression": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.4789205337333106,
+              "mae": 2339.4377619411266,
+              "wape": 0.053179226973958924,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.5815525697356536,
+              "mae": 1036.7369855514594,
+              "wape": 0.07070015586291091,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.7262292590477973,
+              "mae": 392.55721546879835,
+              "wape": 0.08923464261925461,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.6946323644811094,
+              "mae": 1082.448460520733,
+              "wape": 0.07381744448103823,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.8489322322671048,
+              "mae": 616.7249935993126,
+              "wape": 0.09813413831339873,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.7634391641855666,
+              "mae": 452.38740948788706,
+              "wape": 0.09255151732876389,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.8866684421816494,
+              "mae": 243.4155665642145,
+              "wape": 0.11619786999762788,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.8543887664120292,
+              "mae": 164.8115329548007,
+              "wape": 0.11239302957549709,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.9376810695877636,
+              "mae": 86.21916117552591,
+              "wape": 0.1371931278264593,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.9264798353492991,
+              "mae": 4.786613998927558,
+              "wape": 0.33175414309595297,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.8874917239141477,
+              "mae": 2.2924850699211,
+              "wape": 0.47666769459727065,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8609763115386261,
+              "mae": 1.082234186343058,
+              "wape": 0.7500827833617442,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1228921.5862418413,
+              "bias_units": -2842.413758158684,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.7872826893695049
+        },
+        "random_forest": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.5512829694841005,
+              "mae": 2528.505369570572,
+              "wape": 0.05747704133906821,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.5936176088079674,
+              "mae": 1012.7637946603243,
+              "wape": 0.06906530695122381,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.7057044638952397,
+              "mae": 389.8975985733859,
+              "wape": 0.08863006842264269,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.7383292333699201,
+              "mae": 1147.100221756646,
+              "wape": 0.07822636367644961,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.8589363626083486,
+              "mae": 565.3179053748502,
+              "wape": 0.08995417097225657,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.7545816688557032,
+              "mae": 452.1647572052103,
+              "wape": 0.09250596609067403,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.8555165499328538,
+              "mae": 225.6249261239233,
+              "wape": 0.10770525568279873,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.8169127653080495,
+              "mae": 161.60158354747995,
+              "wape": 0.11020400838138082,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.88783540171607,
+              "mae": 81.96819405716046,
+              "wape": 0.13042892985347396,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.8792946331760937,
+              "mae": 4.598368352923417,
+              "wape": 0.3187070762140946,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.8640928243977597,
+              "mae": 2.262541523433397,
+              "wape": 0.4704416469515816,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8572228465927546,
+              "mae": 1.0957428153159903,
+              "wape": 0.7594454427078298,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1287211.426011769,
+              "bias_units": 55447.4260117691,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.7802772773454052
+        },
+        "gradient_boosting": {
+          "levels": {
+            "total": {
+              "series": 1,
+              "wrmsse": 0.6544329119404086,
+              "mae": 3185.1209464775666,
+              "wape": 0.07240298182230676,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "state": {
+              "series": 3,
+              "wrmsse": 0.6705122604687439,
+              "mae": 1163.4539318738416,
+              "wape": 0.07934160299976513,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "store": {
+              "series": 10,
+              "wrmsse": 0.7468623921180259,
+              "mae": 420.5013362383736,
+              "wape": 0.09558679596639016,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "category": {
+              "series": 3,
+              "wrmsse": 0.7902956696319205,
+              "mae": 1188.7543428611189,
+              "wape": 0.08106696152861585,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "department": {
+              "series": 7,
+              "wrmsse": 0.929475437892496,
+              "mae": 628.3802153055309,
+              "wape": 0.09998873339364038,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "state_category": {
+              "series": 9,
+              "wrmsse": 0.7948198317641159,
+              "mae": 464.49758080833607,
+              "wape": 0.09502907242272114,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "state_department": {
+              "series": 21,
+              "wrmsse": 0.9072842316388886,
+              "mae": 238.06103053862597,
+              "wape": 0.11364180634984629,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "store_category": {
+              "series": 30,
+              "wrmsse": 0.8396857621105257,
+              "mae": 166.10485277052615,
+              "wape": 0.11327500749107942,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "store_department": {
+              "series": 70,
+              "wrmsse": 0.9219894752186711,
+              "mae": 85.3500232713259,
+              "wape": 0.13581014351109366,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "item": {
+              "series": 3049,
+              "wrmsse": 0.8940504631413806,
+              "mae": 4.704429847962963,
+              "wape": 0.326058063866369,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "item_state": {
+              "series": 9147,
+              "wrmsse": 0.8719296806694582,
+              "mae": 2.297261576955912,
+              "wape": 0.4776608555239805,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            },
+            "item_store": {
+              "series": 30490,
+              "wrmsse": 0.8633347186590056,
+              "mae": 1.1067140383748,
+              "wape": 0.7670494582089867,
+              "zero_scale": 0,
+              "actual_units": 1231764,
+              "forecast_units": 1315621.8204500973,
+              "bias_units": 83857.82045009732,
+              "daily_totals_reconciled": true
+            }
+          },
+          "wrmsse": 0.8237227362711369
+        }
+      },
+      "missing_future_price_cells": 0
+    }
+  },
+  "training_stride_days": 12,
+  "sample_size_per_training_day": 1200,
+  "price_features": [
+    "known_price",
+    "price_missing",
+    "scheduled_price_change_7",
+    "price_change_missing",
+    "historical_price_change_7",
+    "historical_promotion_proxy",
+    "historical_price_missing"
+  ],
+  "method": "Recursive with fixed origin; observed demand only through cutoff",
+  "selection": "Lowest average WRMSSE over labeled origins",
+  "mean_wrmsse": {
+    "naive_7": 0.8938070190901914,
+    "naive_28": 0.8541990334815054,
+    "linear_regression": 0.8779571980125768,
+    "random_forest": 0.8761754177613078,
+    "gradient_boosting": 0.9475357989352391
+  },
+  "selected_model": "naive_28",
+  "final_training_cutoff": 1941,
+  "forecast_start": 1942,
+  "forecast_end": 1969,
+  "forecast_rows": 30490,
+  "submission_rows": 60980,
+  "validation_submission_training_cutoff": 1913,
+  "evaluation_labels_available": false,
+  "runtime_seconds": 47.75
+}

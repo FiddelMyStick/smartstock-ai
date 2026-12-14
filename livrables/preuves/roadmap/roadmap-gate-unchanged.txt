@@ -1,0 +1,2 @@
+data/lakehouse/reports/forecast_metrics_latest.json: OK
+data/lakehouse/reports/dashboard_latest.json: OK

@@ -1,0 +1,26 @@
+{
+  "name": "smartstock-sales-postgres",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres-source",
+    "database.port": "5432",
+    "database.user": "${POSTGRES_CDC_USER}",
+    "database.password": "${POSTGRES_CDC_PASSWORD}",
+    "database.dbname": "smartstock_source",
+    "topic.prefix": "smartstock",
+    "plugin.name": "pgoutput",
+    "slot.name": "smartstock_sales_slot",
+    "publication.name": "smartstock_sales_publication",
+    "publication.autocreate.mode": "disabled",
+    "table.include.list": "public.sales_events",
+    "transforms": "routeSales",
+    "transforms.routeSales.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.routeSales.regex": "smartstock\\.public\\.sales_events",
+    "transforms.routeSales.replacement": "smartstock.sales",
+    "snapshot.mode": "initial",
+    "tombstones.on.delete": "false",
+    "decimal.handling.mode": "string",
+    "heartbeat.interval.ms": "10000"
+  }
+}

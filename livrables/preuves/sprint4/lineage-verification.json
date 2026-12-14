@@ -1,0 +1,20 @@
+{
+  "source_sha256_verified": 3,
+  "code_revision": "1f2a213eb6fa4ac8a0c8ee6fb9481a42ed87d707",
+  "scope_series": 100,
+  "forecast_date": "2016-04-25",
+  "model_run_id": "63a7d390f36f47dc9b30b84addfe84f2",
+  "mlflow_artifact": "runs:/63a7d390f36f47dc9b30b84addfe84f2/spark_model",
+  "mlflow_artifact_entries": [
+    "spark_model/metadata",
+    "spark_model/stages"
+  ],
+  "catalog_tables": 15,
+  "catalog_scenario": "smartstock.lakehouse.gold.replenishment_scenarios",
+  "superset_views": {
+    "sales_overview": 1913,
+    "products": 27400,
+    "forecast_accuracy": 84,
+    "simulated_inventory": 100
+  }
+}

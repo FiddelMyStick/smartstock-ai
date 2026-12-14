@@ -1,0 +1,14 @@
+{
+  "phase": "bronze",
+  "airflow_run_id": "marwa_roadmap_full",
+  "rows": 191300,
+  "unique_keys": 191300,
+  "categories": 1,
+  "stores": 1,
+  "dates": 1913,
+  "series": 100,
+  "first_date": "2011-01-29",
+  "last_date": "2016-04-24",
+  "missing_price_rows": 30940,
+  "missing_price_rate": 0.16173549398849973
+}

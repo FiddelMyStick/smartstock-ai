@@ -1,0 +1,48 @@
+{
+  "run_at_utc": "2026-12-12T23:00:06.088598+00:00",
+  "airflow_run_id": "marwa_roadmap_full",
+  "silver_rows": 191300,
+  "unique_events": 191300,
+  "units": 202130,
+  "series": 100,
+  "invalid_rows": 1,
+  "forecast_rows": 100,
+  "stock_is_simulated": true,
+  "risk_counts": {
+    "low": 37,
+    "high": 31,
+    "medium": 32
+  },
+  "selected_model": "random_forest",
+  "model_run_id": "4b8e647378d34af7baa029febc873aef",
+  "mlflow_model_artifact": "runs:/4b8e647378d34af7baa029febc873aef/spark_model",
+  "source_sha256": {
+    "sales_train_validation.csv": "f368e66ed1dbecb48b2cc8fc589bf68b3deddbbb36bf5c88b4d6d0a09b9b6724",
+    "calendar.csv": "d12b5914ef03e66649adf5dd9e996e6602251c22b7a6af8f1f7e3aa12f8860f5",
+    "sell_prices.csv": "9da3ad1f8b8ccacdbdc70612191dd375ec24a4ac6625c24b75b3bc60b0bed2ef"
+  },
+  "code_revision": "8c1a4e8d76a78a67042ecaf5c28ba5ef8e035ae1",
+  "source_code_sha256": {
+    "smartstock/__init__.py": "5413768093cf13d4f2ac068a2617173f52405c0bad0ab856dbc080b8bdbc6fbf",
+    "smartstock/dashboard/app.py": "d841d8ed25d130ebf5604e7f3400c9681145db1b55a63f3e32bfa86230aa5b5e",
+    "smartstock/gold/audit.py": "bca1f296ed507efe3dfec017512a93ab4d20a1c70d2f4f0b51dc48ef1eb0a001",
+    "smartstock/gold/audit_stages.py": "647e026d2f1cb4ef5ea78d89bdbf183777968aa28661aca3db93114262bdafbe",
+    "smartstock/gold/build_gold.py": "01d920de91e000d473264fd4f59a075bf256f675ebac2f150258dc73365d9f14",
+    "smartstock/gold/replenishment.py": "0e5f444174ef1be493a8ad4d5e69db18ac129e565b0ff076d2b098495f2ad919",
+    "smartstock/ingestion/__init__.py": "a16b1de7b66f59240d54873a369cb9bbf6b8b34553724aa82ed40a9edc053c91",
+    "smartstock/ingestion/m5_to_bronze.py": "98173a6c061f9d6a71ce996d25534a7836d7bc0d4d2d0a20bd30a27e401a36c9",
+    "smartstock/ml/train_forecast.py": "49e1c4fbda5bd99ff50cabad4e74d9543ced54cbcb21730e0ec2515a1ae5fce7",
+    "smartstock/quality/__init__.py": "720e9ed2c088a3a8bcc361dbd65c60e9a554dddbc35cc18bbb5c587a454ba7fa",
+    "smartstock/quality/bronze_to_silver.py": "714f56faeffd9f9eb325bc047420370a22be383220b2b4b1428fb55ac52da830",
+    "smartstock/streaming/__init__.py": "11d740fa853604911199780d9533b742db82af1b1bb5eaeca3af9444cbaf09ab",
+    "smartstock/streaming/kafka_to_bronze.py": "c8e38c801e3482ebdddbf98f5c17e5935193338aee696fd6117846db8c93ee47"
+  },
+  "scope_stores": [
+    "CA_1"
+  ],
+  "scope_item_store_sha256": "7225e6f1e4b0b9be64deb9810df32bbf55a99fad8e384499aa75148160601a64",
+  "training_cutoff": "2016-04-24",
+  "selection_metric": "validation_mae",
+  "held_out_mae": 1.14478936091285,
+  "forecast_date": "2016-04-25"
+}

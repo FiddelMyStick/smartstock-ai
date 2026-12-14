@@ -1,0 +1,6 @@
+{
+  "dashboard_uid": "smartstock-pipeline",
+  "panels": 9,
+  "alert_panel": true,
+  "cpu_memory_metrics": true
+}

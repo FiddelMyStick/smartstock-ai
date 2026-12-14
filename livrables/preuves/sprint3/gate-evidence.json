@@ -1,0 +1,103 @@
+{
+  "quality": {
+    "airflow_run_id": "marwa_sprint3_gate",
+    "invalid_rows": 1,
+    "valid_rows_withheld": 191300,
+    "max_invalid_rows": 0,
+    "quarantine_path": "/opt/smartstock/data/lakehouse/quarantine/sales"
+  },
+  "failed_attempts": [
+    {
+      "run_id": "marwa_sprint3_gate",
+      "task_id": "quality_and_silver",
+      "attempt": 1,
+      "started_at": "2026-12-13T11:24:35.997855+00:00",
+      "inputs": {
+        "bronze/batch_sales": {
+          "rows": 191300,
+          "delta_version": 5
+        },
+        "bronze/stream_sales": {
+          "rows": 21,
+          "delta_version": 4
+        }
+      },
+      "outputs_before": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 4
+        },
+        "quarantine/sales": {
+          "rows": 1,
+          "delta_version": 6
+        }
+      },
+      "outputs_after": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 4
+        },
+        "quarantine/sales": {
+          "rows": 1,
+          "delta_version": 7
+        }
+      },
+      "exit_code": 1,
+      "finished_at": "2026-12-13T11:25:04.415859+00:00",
+      "duration_seconds": 28.418
+    },
+    {
+      "run_id": "marwa_sprint3_gate",
+      "task_id": "quality_and_silver",
+      "attempt": 2,
+      "started_at": "2026-12-13T11:26:05.317156+00:00",
+      "inputs": {
+        "bronze/batch_sales": {
+          "rows": 191300,
+          "delta_version": 5
+        },
+        "bronze/stream_sales": {
+          "rows": 21,
+          "delta_version": 4
+        }
+      },
+      "outputs_before": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 4
+        },
+        "quarantine/sales": {
+          "rows": 1,
+          "delta_version": 7
+        }
+      },
+      "outputs_after": {
+        "silver/sales": {
+          "rows": 191300,
+          "delta_version": 4
+        },
+        "quarantine/sales": {
+          "rows": 1,
+          "delta_version": 8
+        }
+      },
+      "exit_code": 1,
+      "finished_at": "2026-12-13T11:26:33.816479+00:00",
+      "duration_seconds": 28.499
+    }
+  ],
+  "tasks": {
+    "quality_and_silver": "failed",
+    "check_m5_sources": "success",
+    "m5_to_bronze": "success",
+    "audit_bronze": "success",
+    "audit_reconciliation": "upstream_failed",
+    "build_gold": "upstream_failed",
+    "build_features": "upstream_failed",
+    "train_forecast": "upstream_failed",
+    "publish_replenishment": "upstream_failed",
+    "audit_publication": "upstream_failed",
+    "publish_superset": "upstream_failed",
+    "finalize_business_report": "upstream_failed"
+  }
+}

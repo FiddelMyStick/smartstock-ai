@@ -1,0 +1,27 @@
+groups:
+  - name: smartstock
+    rules:
+      - alert: SmartStockServiceUnavailable
+        expr: probe_success{job=~"smartstock-http|smartstock-tcp"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "SmartStock service unavailable on {{ $labels.instance }}"
+      - alert: SmartStockQualityReportUnavailable
+        expr: (smartstock_quality_report_available == 0) or (up{job="smartstock-pipeline"} == 0)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "SmartStock quality metrics are unavailable"
+      - alert: SmartStockAirflowQualityGateRejected
+        expr: |
+          (smartstock_airflow_quality_gate_rejected_timestamp_seconds
+            > smartstock_airflow_publication_timestamp_seconds)
+          and (time() - smartstock_airflow_quality_gate_rejected_timestamp_seconds < 3600)
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Airflow rejected the latest sales publication at its quality gate"

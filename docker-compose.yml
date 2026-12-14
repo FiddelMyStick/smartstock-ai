@@ -1,0 +1,537 @@
+name: smartstock
+
+services:
+  postgres-source:
+    image: postgres:16.16-alpine
+    profiles: [stream]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartstock_source}
+      POSTGRES_USER: ${POSTGRES_USER:-smartstock_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
+      POSTGRES_CDC_USER: ${POSTGRES_CDC_USER:-smartstock_cdc}
+      POSTGRES_CDC_PASSWORD: ${POSTGRES_CDC_PASSWORD:?Set POSTGRES_CDC_PASSWORD in .env}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-smartstock_replay}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_wal_senders=10
+      - -c
+      - max_replication_slots=10
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-source-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 768m
+    restart: unless-stopped
+
+  kafka:
+    image: apache/kafka:4.3.1
+    profiles: [stream]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    mem_limit: 1024m
+    restart: unless-stopped
+
+  kafka-connect:
+    image: quay.io/debezium/connect:3.7
+    profiles: [stream]
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres-source:
+        condition: service_healthy
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: smartstock-connect
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      KEY_CONVERTER_SCHEMAS_ENABLE: "false"
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONFIG_STORAGE_TOPIC: smartstock_connect_configs
+      OFFSET_STORAGE_TOPIC: smartstock_connect_offsets
+      STATUS_STORAGE_TOPIC: smartstock_connect_status
+      CONFIG_STORAGE_REPLICATION_FACTOR: "1"
+      OFFSET_STORAGE_REPLICATION_FACTOR: "1"
+      STATUS_STORAGE_REPLICATION_FACTOR: "1"
+      ENABLE_DEBEZIUM_SCRIPTING: "false"
+    ports:
+      - "127.0.0.1:${KAFKA_CONNECT_PORT:-8083}:8083"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8083/connectors >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    mem_limit: 1536m
+    restart: unless-stopped
+
+  kafka-sales-topic-init:
+    image: apache/kafka:4.3.1
+    profiles: [streaming]
+    command:
+      - /opt/kafka/bin/kafka-topics.sh
+      - --bootstrap-server
+      - kafka:9092
+      - --create
+      - --if-not-exists
+      - --topic
+      - smartstock.sales
+      - --partitions
+      - "1"
+      - --replication-factor
+      - "1"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: "no"
+
+  spark-master:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    profiles: [processing]
+    entrypoint: ["/opt/spark/bin/spark-class"]
+    command: ["org.apache.spark.deploy.master.Master"]
+    environment:
+      SPARK_MASTER_HOST: spark-master
+      SPARK_MASTER_PORT: "7077"
+      SPARK_MASTER_WEBUI_PORT: "8080"
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./data:/opt/smartstock/data
+    mem_limit: 768m
+    restart: unless-stopped
+
+  spark-worker:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [processing]
+    entrypoint: ["/opt/spark/bin/spark-class"]
+    command: ["org.apache.spark.deploy.worker.Worker", "--cores", "6", "--memory", "4G", "spark://spark-master:7077"]
+    environment:
+      SPARK_WORKER_CORES: "6"
+      SPARK_WORKER_MEMORY: 4G
+      SPARK_WORKER_WEBUI_PORT: 8081
+    depends_on:
+      - spark-master
+    volumes:
+      - ./data:/opt/smartstock/data
+    mem_limit: 5g
+    restart: unless-stopped
+
+  spark-batch:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [batch]
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command:
+      - --master
+      - spark://spark-master:7077
+      - --conf
+      - spark.jars.ivy=/tmp/spark-home/.ivy2.5.2/cache
+      - --packages
+      - io.delta:delta-spark_2.13:4.0.0
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.memory=2g
+      - --conf
+      - spark.executor.memory=3g
+      - --conf
+      - spark.executor.cores=4
+      - /opt/smartstock/src/smartstock/ingestion/m5_to_bronze.py
+    environment:
+      HOME: /tmp/spark-home
+      SPARK_MASTER: spark://spark-master:7077
+      SPARK_SHUFFLE_PARTITIONS: 8
+    depends_on:
+      - spark-master
+      - spark-worker
+    volumes:
+      - ./src:/opt/smartstock/src:ro
+      - ./data:/opt/smartstock/data
+    working_dir: /opt/smartstock
+    mem_limit: 4g
+    restart: "no"
+
+  spark-quality:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [batch]
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command:
+      - --master
+      - spark://spark-master:7077
+      - --conf
+      - spark.jars.ivy=/tmp/spark-home/.ivy2.5.2/cache
+      - --packages
+      - io.delta:delta-spark_2.13:4.0.0
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.memory=2g
+      - --conf
+      - spark.executor.memory=3g
+      - --conf
+      - spark.executor.cores=4
+      - /opt/smartstock/src/smartstock/quality/bronze_to_silver.py
+    environment:
+      HOME: /tmp/spark-home
+      SPARK_MASTER: spark://spark-master:7077
+    depends_on:
+      - spark-master
+      - spark-worker
+    volumes:
+      - ./src:/opt/smartstock/src:ro
+      - ./data:/opt/smartstock/data
+    working_dir: /opt/smartstock
+    mem_limit: 4g
+    restart: "no"
+
+  spark-gold:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [batch]
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command:
+      - --master
+      - spark://spark-master:7077
+      - --conf
+      - spark.jars.ivy=/tmp/spark-home/.ivy2.5.2/cache
+      - --packages
+      - io.delta:delta-spark_2.13:4.0.0
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.memory=2g
+      - --conf
+      - spark.executor.memory=3g
+      - --conf
+      - spark.executor.cores=4
+      - /opt/smartstock/src/smartstock/gold/build_gold.py
+    environment:
+      HOME: /tmp/spark-home
+      SPARK_MASTER: spark://spark-master:7077
+    depends_on:
+      - spark-master
+      - spark-worker
+    volumes:
+      - ./src:/opt/smartstock/src:ro
+      - ./data:/opt/smartstock/data
+    working_dir: /opt/smartstock
+    mem_limit: 4g
+    restart: "no"
+
+  mlflow-server:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [ml]
+    entrypoint: ["mlflow"]
+    command:
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlflow/artifacts
+      - --allowed-hosts
+      - mlflow-server:5000,localhost:5000,127.0.0.1:5000
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - ./data/mlflow:/mlflow
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    mem_limit: 1536m
+    restart: unless-stopped
+
+  spark-forecast:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [ml]
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command:
+      - --master
+      - spark://spark-master:7077
+      - --conf
+      - spark.jars.ivy=/tmp/spark-home/.ivy2.5.2/cache
+      - --packages
+      - io.delta:delta-spark_2.13:4.0.0
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.memory=2g
+      - --conf
+      - spark.executor.memory=3g
+      - --conf
+      - spark.executor.cores=4
+      - /opt/smartstock/src/smartstock/ml/train_forecast.py
+    environment:
+      HOME: /tmp/spark-home
+      SPARK_MASTER: spark://spark-master:7077
+      MLFLOW_TRACKING_URI: http://mlflow-server:5000
+    depends_on:
+      mlflow-server:
+        condition: service_healthy
+      spark-master:
+        condition: service_started
+      spark-worker:
+        condition: service_started
+    volumes:
+      - ./src:/opt/smartstock/src:ro
+      - ./data:/opt/smartstock/data
+    working_dir: /opt/smartstock
+    mem_limit: 4g
+    restart: "no"
+
+  dashboard:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [dashboard]
+    entrypoint: ["uvicorn"]
+    command: ["smartstock.dashboard.app:app", "--host", "0.0.0.0", "--port", "8501"]
+    environment:
+      LAKEHOUSE_DIR: /opt/smartstock/data/lakehouse
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    volumes:
+      - ./src:/opt/smartstock/src:ro
+      - ./data/lakehouse:/opt/smartstock/data/lakehouse:ro
+    working_dir: /opt/smartstock
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    mem_limit: 768m
+    restart: unless-stopped
+
+  airflow:
+    image: smartstock-airflow:3.4.0-docker4.6.1
+    build:
+      context: .
+      dockerfile: docker/airflow/Dockerfile
+    profiles: [airflow]
+    command:
+      - bash
+      - -ec
+      - |
+        umask 077
+        python /opt/smartstock/configure_simple_auth.py
+        exec airflow standalone
+    environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      SMARTSTOCK_PROJECT_DIR: ${SMARTSTOCK_PROJECT_DIR:-/home/archer/projects/smartstock-ai-release}
+      SMARTSTOCK_DOCKER_NETWORK: ${SMARTSTOCK_DOCKER_NETWORK:-smartstock-ai_default}
+      SMARTSTOCK_CODE_REVISION: ${SMARTSTOCK_CODE_REVISION:-unavailable}
+      SMARTSTOCK_AIRFLOW_PUBLISH_BI: ${SMARTSTOCK_AIRFLOW_PUBLISH_BI:-false}
+      SMARTSTOCK_BI_PASSWORD: ${SMARTSTOCK_BI_PASSWORD:-}
+      SMARTSTOCK_BI_READER_PASSWORD: ${SMARTSTOCK_BI_READER_PASSWORD:-}
+    group_add:
+      - "${DOCKER_GID:-107}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./:/home/archer/projects/smartstock-ai:ro
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./airflow/configure_simple_auth.py:/opt/smartstock/configure_simple_auth.py:ro
+      - ./data/airflow:/opt/airflow
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-8080}:8080"
+    working_dir: /opt/airflow
+    mem_limit: 3g
+    restart: unless-stopped
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.30.0
+    profiles: [monitoring]
+    command: ["--config.file=/etc/blackbox_exporter/blackbox.yml"]
+    volumes:
+      - ./monitoring/blackbox.yml:/etc/blackbox_exporter/blackbox.yml:ro
+    mem_limit: 96m
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    profiles: [monitoring]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-lifecycle
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/smartstock-alerts.yml:/etc/prometheus/smartstock-alerts.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - blackbox-exporter
+    mem_limit: 512m
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.0.14
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    mem_limit: 768m
+    restart: unless-stopped
+
+  spark-streaming:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [streaming]
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command:
+      - --master
+      - spark://spark-master:7077
+      - --conf
+      - spark.jars.ivy=/tmp/spark-home/.ivy2.5.2/cache
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1,io.delta:delta-spark_2.13:4.0.0
+      - --conf
+      - spark.driver.host=spark-streaming
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.port=7078
+      - --conf
+      - spark.blockManager.port=7080
+      - --conf
+      - spark.executor.memory=1g
+      - --conf
+      - spark.executor.cores=2
+      - /opt/smartstock/src/smartstock/streaming/kafka_to_bronze.py
+    environment:
+      HOME: /tmp/spark-home
+      SPARK_MASTER: spark://spark-master:7077
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC: smartstock.sales
+      SPARK_STREAM_CHECKPOINT_DIR: /opt/smartstock/data/checkpoints/sales_v2
+    depends_on:
+      connector-register:
+        condition: service_completed_successfully
+      kafka-sales-topic-init:
+        condition: service_completed_successfully
+      spark-master:
+        condition: service_started
+      spark-worker:
+        condition: service_started
+    volumes:
+      - ./src:/opt/smartstock/src:ro
+      - ./data:/opt/smartstock/data
+    working_dir: /opt/smartstock
+    mem_limit: 4g
+    restart: unless-stopped
+
+  connector-register:
+    image: python:3.12-slim
+    profiles: [streaming]
+    command: ["python", "/opt/smartstock/scripts/register_connector.py"]
+    environment:
+      POSTGRES_CDC_USER: ${POSTGRES_CDC_USER:-smartstock_cdc}
+      POSTGRES_CDC_PASSWORD: ${POSTGRES_CDC_PASSWORD:?Set POSTGRES_CDC_PASSWORD in .env}
+      KAFKA_CONNECT_URL: http://kafka-connect:8083
+    depends_on:
+      kafka-connect:
+        condition: service_healthy
+    volumes:
+      - ./scripts:/opt/smartstock/scripts:ro
+      - ./debezium:/opt/smartstock/debezium:ro
+    restart: "no"
+
+  catalog-register:
+    image: python:3.12-slim
+    profiles: [catalog]
+    entrypoint: ["python", "/opt/smartstock/scripts/catalog_openmetadata.py"]
+    command:
+      - --api
+      - http://127.0.0.1:8585/api/v1
+      - --lakehouse
+      - /opt/smartstock/data/lakehouse
+    environment:
+      OPENMETADATA_PASSWORD: ${OPENMETADATA_PASSWORD:-}
+      OPENMETADATA_TOKEN: ${OPENMETADATA_TOKEN:-}
+    volumes:
+      - ./scripts:/opt/smartstock/scripts:ro
+      - ./data/lakehouse:/opt/smartstock/data/lakehouse:ro
+    network_mode: host
+    mem_limit: 512m
+    restart: "no"
+
+  spark-replay:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    profiles: [replay]
+    entrypoint: ["python3"]
+    command: ["/opt/smartstock/scripts/replay_m5_sales.py"]
+    environment:
+      HOME: /tmp/spark-home
+      SPARK_MASTER: local[*]
+      POSTGRES_HOST: postgres-source
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-smartstock_source}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-smartstock_replay}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
+      REPLAY_EVENTS: ${REPLAY_EVENTS:-20}
+      REPLAY_DELAY_SECONDS: ${REPLAY_DELAY_SECONDS:-1}
+      REPLAY_INJECT_INVALID: ${REPLAY_INJECT_INVALID:-false}
+    depends_on:
+      postgres-source:
+        condition: service_healthy
+    volumes:
+      - ./scripts:/opt/smartstock/scripts:ro
+      - ./data:/opt/smartstock/data
+    working_dir: /opt/smartstock
+    mem_limit: 3g
+    restart: "no"
+
+volumes:
+  postgres-source-data:
+  kafka-data:
+  prometheus-data:
+  grafana-data:

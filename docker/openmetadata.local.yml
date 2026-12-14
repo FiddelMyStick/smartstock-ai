@@ -1,0 +1,20 @@
+services:
+  postgresql:
+    ports: !reset []
+  elasticsearch:
+    ports: !reset []
+  openmetadata-server:
+    ports: !override
+      - "127.0.0.1:${OPENMETADATA_PORT:-8585}:8585"
+    environment:
+      AUTHENTICATION_ENABLE_SELF_SIGNUP: "false"
+  execute-migrate-all:
+    environment:
+      AUTHENTICATION_ENABLE_SELF_SIGNUP: "false"
+  ingestion:
+    ports: !reset []
+networks:
+  app_net:
+    ipam:
+      config: !override
+        - subnet: 172.16.241.0/24

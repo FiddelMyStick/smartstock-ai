@@ -1,0 +1,21 @@
+{
+  "services_http": {
+    "fastapi": 200,
+    "superset": 200,
+    "mlflow": 200,
+    "grafana": 200,
+    "prometheus": 200,
+    "openmetadata": 200,
+    "airflow": 200
+  },
+  "after_second_replay": {
+    "silver_rows": 191300,
+    "rejected_rows": 1,
+    "quality_seconds": 25.002
+  },
+  "airflow_run": "marwa_recette_20261212",
+  "superset_queries": 4,
+  "openmetadata_tables": 14,
+  "openmetadata_lineage_edges": 13,
+  "prometheus_rule_tests": "success"
+}

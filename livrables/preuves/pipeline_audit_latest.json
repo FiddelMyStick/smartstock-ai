@@ -1,0 +1,18 @@
+{
+  "run_at_utc": "2026-12-12T22:26:25.996749+00:00",
+  "airflow_run_id": "marwa_recette_20261212",
+  "silver_rows": 191300,
+  "unique_events": 191300,
+  "units": 202130,
+  "series": 100,
+  "invalid_rows": 1,
+  "forecast_rows": 100,
+  "stock_is_simulated": true,
+  "risk_counts": {
+    "low": 37,
+    "high": 31,
+    "medium": 32
+  },
+  "selected_model": "random_forest",
+  "model_run_id": "325a45e439c941cdb292badbddb0fc9f"
+}

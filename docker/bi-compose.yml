@@ -1,0 +1,72 @@
+services:
+  bi-db:
+    image: postgres:16.16-alpine
+    environment:
+      POSTGRES_USER: smartstock_publish
+      POSTGRES_DB: smartstock_bi
+      POSTGRES_PASSWORD: ${SMARTSTOCK_BI_PASSWORD:?Set SMARTSTOCK_BI_PASSWORD in .env}
+    volumes:
+      - smartstock-bi-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "smartstock_publish", "-d", "smartstock_bi"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 768m
+
+  superset:
+    image: smartstock-superset:6.1.0
+    build:
+      context: .
+      dockerfile: docker/superset/Dockerfile
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        superset db upgrade
+        python /app/smartstock/init_admin.py
+        superset init
+        exec gunicorn -w 2 -b 0.0.0.0:8088 'superset.app:create_app()'
+    environment:
+      SUPERSET_CONFIG_PATH: /app/smartstock/superset_config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Set SUPERSET_SECRET_KEY in .env}
+      SMARTSTOCK_SUPERSET_ADMIN_PASSWORD: ${SMARTSTOCK_SUPERSET_ADMIN_PASSWORD:?Set SMARTSTOCK_SUPERSET_ADMIN_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${SUPERSET_PORT:-8088}:8088"
+    volumes:
+      - smartstock-superset-home:/app/superset_home
+      - ./docker/superset:/app/smartstock:ro
+    mem_limit: 1800m
+    depends_on:
+      bi-db:
+        condition: service_healthy
+
+  bi-publish:
+    image: smartstock-spark:4.0.1-delta4.0.0
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command: ["--master", "local[2]", "--conf", "spark.jars.ivy=/tmp/spark-home/.ivy2.5.2/cache", "--packages", "io.delta:delta-spark_2.13:4.0.0", "/opt/smartstock/scripts/publish_bi.py"]
+    environment:
+      SMARTSTOCK_BI_PASSWORD: ${SMARTSTOCK_BI_PASSWORD:?Set SMARTSTOCK_BI_PASSWORD in .env}
+      SMARTSTOCK_BI_READER_PASSWORD: ${SMARTSTOCK_BI_READER_PASSWORD:?Set SMARTSTOCK_BI_READER_PASSWORD in .env}
+    volumes:
+      - ./scripts:/opt/smartstock/scripts:ro
+      - ./data/lakehouse:/opt/smartstock/data/lakehouse:ro
+    depends_on:
+      bi-db:
+        condition: service_healthy
+    mem_limit: 3500m
+
+  bi-dashboard:
+    image: python:3.12-slim
+    command: ["python", "/opt/smartstock/scripts/provision_superset.py"]
+    environment:
+      SMARTSTOCK_BI_READER_PASSWORD: ${SMARTSTOCK_BI_READER_PASSWORD:?Set SMARTSTOCK_BI_READER_PASSWORD in .env}
+      SMARTSTOCK_SUPERSET_ADMIN_PASSWORD: ${SMARTSTOCK_SUPERSET_ADMIN_PASSWORD:?Set SMARTSTOCK_SUPERSET_ADMIN_PASSWORD in .env}
+    volumes:
+      - ./scripts:/opt/smartstock/scripts:ro
+    depends_on:
+      - superset
+
+volumes:
+  smartstock-bi-db:
+  smartstock-superset-home:

@@ -1,0 +1,6 @@
+{
+  "model": "naive_28",
+  "season_length": 28,
+  "cutoff_day": 1941,
+  "strategy": "repeat_last_observed_season"
+}

@@ -1,0 +1,11 @@
+{
+  "roadmap_airflow_run": "marwa_roadmap_full",
+  "roadmap_airflow_tasks_succeeded": 10,
+  "baseline_daily_metric_max_absolute_difference": 0.0,
+  "m5_bottom_series": 30490,
+  "m5_series_level_rmsse_records": 642600,
+  "m5_final_forecast_shape": [30490, 28],
+  "replenishment_fields_verified_through_superset": true,
+  "openmetadata_tables": 15,
+  "openmetadata_lineage_edges": 14
+}

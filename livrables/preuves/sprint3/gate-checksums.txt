@@ -1,0 +1,4 @@
+data/lakehouse/reports/forecast_metrics_latest.json: OK
+data/lakehouse/reports/dashboard_latest.json: OK
+data/lakehouse/reports/inventory_latest.json: OK
+data/lakehouse/reports/pipeline_audit_latest.json: OK

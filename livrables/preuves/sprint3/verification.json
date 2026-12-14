@@ -1,0 +1,10 @@
+{
+  "successful_tasks": 12,
+  "stage_receipts": 11,
+  "blocked_tasks": 8,
+  "unchanged_publication_checksums": 4,
+  "silver_rows": 191300,
+  "forecast_rows": 100,
+  "superset_views": 4,
+  "run_id": "marwa_sprint3_final"
+}

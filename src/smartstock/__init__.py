@@ -1,0 +1,2 @@
+"""SmartStock AI data platform."""
+

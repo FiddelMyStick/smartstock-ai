@@ -1,0 +1,37 @@
+[
+  {
+    "requested_series": 100,
+    "observed_series": 100,
+    "rows": 191300,
+    "duplicate_business_keys": 0,
+    "categories": [
+      "HOBBIES"
+    ],
+    "stores": [
+      "CA_1"
+    ],
+    "covered_dates": 1913,
+    "first_date": "2011-01-29",
+    "last_date": "2016-04-24",
+    "missing_prices": 30940,
+    "missing_price_rate": 0.16173549398849973
+  },
+  {
+    "requested_series": 1000,
+    "observed_series": 1000,
+    "rows": 1913000,
+    "duplicate_business_keys": 0,
+    "categories": [
+      "HOBBIES",
+      "HOUSEHOLD"
+    ],
+    "stores": [
+      "CA_1"
+    ],
+    "covered_dates": 1913,
+    "first_date": "2011-01-29",
+    "last_date": "2016-04-24",
+    "missing_prices": 392504,
+    "missing_price_rate": 0.2051772085729221
+  }
+]

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartStock AI · Réapprovisionnement</title>
+  <style>/* INVENTORY_STYLES */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="/">SmartStock <span>AI</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="/">Vue d’ensemble</a>
+        <a href="/inventory" aria-current="page">Réapprovisionnement</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="page-head">
+      <div>
+        <p class="page-label">Gestion des stocks</p>
+        <h1>Réapprovisionnement</h1>
+        <p>Surveillez les risques de rupture et ajustez les quantités à commander.</p>
+      </div>
+      <div class="snapshot">
+        <span class="simulation">Stock simulé</span>
+        <span id="snapshot-date"></span>
+      </div>
+    </div>
+
+    <p id="empty-data" class="notice" hidden>Aucun scénario publié. Lancez la tâche de réapprovisionnement dans Airflow pour alimenter l’interface.</p>
+
+    <section id="workspace" aria-label="Gestion du stock simulé">
+      <dl class="summary">
+        <div><dt>Références</dt><dd id="reference-count">—</dd></div>
+        <div><dt>Risques élevés</dt><dd id="risk-count" class="danger-text">—</dd></div>
+        <div><dt>Manques avant livraison</dt><dd id="shortage-count">—</dd></div>
+        <div><dt>Unités à commander</dt><dd id="order-count">—</dd></div>
+      </dl>
+
+      <div class="board">
+        <section class="panel queue" aria-labelledby="queue-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="queue-title">Alertes et commandes</h2>
+              <p>Manques avant livraison en premier, puis rupture la plus proche.</p>
+            </div>
+            <button id="export" class="secondary" type="button">Exporter CSV</button>
+          </div>
+          <div class="filters">
+            <label for="search"><span id="search-label">Produit</span><input id="search" aria-labelledby="search-label" type="search" placeholder="Ex. HOBBIES_1_019"></label>
+            <label for="store"><span id="store-label">Magasin</span><select id="store" aria-labelledby="store-label"><option value="">Tous</option></select></label>
+            <label for="risk"><span id="risk-label">Risque</span><select id="risk" aria-labelledby="risk-label">
+              <option value="">Tous</option>
+              <option value="high">Élevé</option>
+              <option value="medium">Moyen</option>
+              <option value="low">Faible</option>
+              <option value="no_demand">Sans demande</option>
+            </select></label>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Alertes et commandes par produit">
+            <table>
+              <thead><tr>
+                <th scope="col"><input id="select-visible" type="checkbox" aria-label="Sélectionner les références visibles"></th>
+                <th scope="col">Produit</th><th scope="col">Priorité</th>
+                <th scope="col" class="number">Manque</th><th scope="col" class="number">À commander</th>
+              </tr></thead>
+              <tbody id="product-rows"></tbody>
+            </table>
+          </div>
+          <div class="queue-footer">
+            <p id="row-count" class="table-footer" aria-live="polite"></p>
+            <a class="text-button" href="#draft-title">Voir le brouillon</a>
+          </div>
+        </section>
+
+        <section class="panel detail" aria-labelledby="product-name">
+          <div id="detail-empty" class="panel-heading" hidden>
+            <p>Aucun produit ne correspond aux filtres.</p>
+          </div>
+          <div id="product-detail">
+            <div class="panel-heading">
+              <div><p id="product-meta" class="page-label"></p><h2 id="product-name"></h2></div>
+              <span id="product-risk" class="badge"></span>
+            </div>
+            <div class="forecast-bar">
+              <span>Demande prévue à J+1</span>
+              <strong id="forecast"></strong>
+              <span id="forecast-date"></span>
+            </div>
+            <div class="panel-section">
+              <div class="sub-heading">
+                <h3>Simuler une commande</h3>
+                <button id="reset" class="text-button" type="button">Réinitialiser</button>
+              </div>
+              <form id="scenario-form">
+                <label>Stock en main<input name="onHand" id="on-hand" type="number" min="0" max="100000000" step="1" required></label>
+                <label>Déjà en commande<input name="onOrder" id="on-order" type="number" min="0" max="100000000" step="1" required></label>
+                <label>Délai (jours)<input name="lead" id="lead" type="number" min="0" max="3650" step="1" required></label>
+                <label>Couverture cible (jours)<input name="target" id="target" type="number" min="0" max="3650" step="1" required></label>
+              </form>
+              <p id="input-error" class="notice" role="status" hidden>Saisissez des nombres entiers positifs ou nuls dans les limites indiquées.</p>
+              <dl class="results" aria-live="polite">
+                <div><dt>Couverture</dt><dd id="coverage"></dd></div>
+                <div><dt>Manque avant livraison</dt><dd id="shortage"></dd></div>
+                <div><dt>Commande suggérée</dt><dd id="order"></dd></div>
+              </dl>
+              <p id="scenario-reason" class="calculation"></p>
+              <details id="comparison" class="comparison">
+                <summary>Comparer deux scénarios</summary>
+                <div class="comparison-grid">
+                  <section aria-labelledby="scenario-a-title">
+                    <h4 id="scenario-a-title">A · Scénario courant</h4>
+                    <dl class="comparison-values" id="scenario-a"></dl>
+                  </section>
+                  <section aria-labelledby="scenario-b-title">
+                    <div class="sub-heading">
+                      <h4 id="scenario-b-title">B · Variante</h4>
+                      <button id="copy-scenario" class="text-button" type="button">Copier A</button>
+                    </div>
+                    <form id="alternative-form" aria-labelledby="scenario-b-title">
+                      <label>Stock en main<input name="onHand" type="number" min="0" max="100000000" step="1" required></label>
+                      <label>Déjà en commande<input name="onOrder" type="number" min="0" max="100000000" step="1" required></label>
+                      <label>Délai (jours)<input name="lead" type="number" min="0" max="3650" step="1" required></label>
+                      <label>Couverture cible (jours)<input name="target" type="number" min="0" max="3650" step="1" required></label>
+                    </form>
+                    <p id="alternative-error" class="notice" role="status" hidden>Saisissez des nombres entiers dans les limites indiquées.</p>
+                    <dl class="comparison-values" id="scenario-b"></dl>
+                  </section>
+                </div>
+                <p id="comparison-delta" class="calculation" aria-live="polite"></p>
+              </details>
+            </div>
+            <div class="panel-section history">
+              <div class="sub-heading"><h3>Historique des ventes</h3><span>Unités par jour</span></div>
+              <canvas id="history-chart" role="img" aria-label="Ventes quotidiennes du produit sélectionné"></canvas>
+              <p id="history-caption"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="panel draft" aria-labelledby="draft-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="draft-title">Brouillon de commande</h2>
+            <p>Cochez les produits dans la liste, puis ajustez les quantités par magasin. Le brouillon est une simulation.</p>
+          </div>
+        </div>
+        <div class="draft-controls" id="draft-controls" hidden>
+          <label for="draft-store">Magasin du brouillon<select id="draft-store"></select></label>
+          <button id="draft-export" class="secondary" type="button">Exporter le brouillon</button>
+        </div>
+        <p id="draft-empty" class="table-footer">Aucun produit sélectionné.</p>
+        <div id="draft-table" class="table-wrap" tabindex="0" role="region" aria-label="Lignes du brouillon" hidden>
+          <table>
+            <thead><tr><th scope="col">Produit</th><th scope="col" class="number">Suggestion</th><th scope="col">Quantité du brouillon</th></tr></thead>
+            <tbody id="draft-rows"></tbody>
+          </table>
+        </div>
+        <p id="draft-summary" class="table-footer" aria-live="polite" hidden></p>
+      </section>
+    </section>
+  </main>
+  <script type="application/json" id="inventory-data">INVENTORY_SNAPSHOT</script>
+  <script>/* INVENTORY_SCRIPT */</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "run_id": "261212225255",
+  "scope": "First N series in the original CSV order",
+  "memory_method": "Maximum docker stats sample, polled during each container run",
+  "source_sha256": {
+    "calendar.csv": "d12b5914ef03e66649adf5dd9e996e6602251c22b7a6af8f1f7e3aa12f8860f5",
+    "sales_train_validation.csv": "f368e66ed1dbecb48b2cc8fc589bf68b3deddbbb36bf5c88b4d6d0a09b9b6724",
+    "sell_prices.csv": "9da3ad1f8b8ccacdbdc70612191dd375ec24a4ac6625c24b75b3bc60b0bed2ef"
+  },
+  "runs": [
+    {
+      "requested_series": 100,
+      "bronze_rows": 191300,
+      "silver_rows": 191300,
+      "gold_rows": 191300,
+      "complete_feature_rows": 188500,
+      "quarantine_rows": 0,
+      "stages": {
+        "bronze": {
+          "elapsed_seconds": 42.12,
+          "sampled_peak_bytes": 3396245389,
+          "disk_bytes_after_stage": 13698265,
+          "exit_code": 0
+        },
+        "silver": {
+          "elapsed_seconds": 36.21,
+          "sampled_peak_bytes": 2349347111,
+          "disk_bytes_after_stage": 27453022,
+          "exit_code": 0
+        },
+        "gold": {
+          "elapsed_seconds": 30.1,
+          "sampled_peak_bytes": 2492154774,
+          "disk_bytes_after_stage": 29417524,
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "requested_series": 1000,
+      "bronze_rows": 1913000,
+      "silver_rows": 1913000,
+      "gold_rows": 1913000,
+      "complete_feature_rows": 1885000,
+      "quarantine_rows": 0,
+      "stages": {
+        "bronze": {
+          "elapsed_seconds": 40.11,
+          "sampled_peak_bytes": 4764192473,
+          "disk_bytes_after_stage": 135091822,
+          "exit_code": 0
+        },
+        "silver": {
+          "elapsed_seconds": 48.75,
+          "sampled_peak_bytes": 4239132721,
+          "disk_bytes_after_stage": 268775269,
+          "exit_code": 0
+        },
+        "gold": {
+          "elapsed_seconds": 48.18,
+          "sampled_peak_bytes": 2789581259,
+          "disk_bytes_after_stage": 286993477,
+          "exit_code": 0
+        }
+      }
+    }
+  ]
+}

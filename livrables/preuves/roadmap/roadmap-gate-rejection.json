@@ -1,0 +1,7 @@
+{
+  "airflow_run_id": "marwa_roadmap_gate",
+  "invalid_rows": 1,
+  "valid_rows_withheld": 382600,
+  "max_invalid_rows": 0,
+  "quarantine_path": "/opt/smartstock/data/lakehouse/quarantine/sales"
+}

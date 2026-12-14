@@ -1,0 +1,28 @@
+{
+  "recette_date": "2026-12-13",
+  "scope_integrated_series": 100,
+  "docker_compose_config": "passed",
+  "http_status": {
+    "fastapi": 200,
+    "airflow": 200,
+    "superset": 200,
+    "grafana": 200,
+    "prometheus": 200,
+    "mlflow": 200,
+    "openmetadata": 200
+  },
+  "browser": {
+    "inventory_live": "passed",
+    "sprint5_live": "passed",
+    "sprint5_standalone": "passed",
+    "javascript_errors": 0
+  },
+  "m5_submission_rows_verified": 60980,
+  "m5_rmsse_series_rows_verified": 642600,
+  "m5_hierarchy_rows_verified": 180,
+  "m5_price_coverage_rows_verified": 1120,
+  "airflow_successful_tasks_verified": 12,
+  "airflow_stage_receipts_verified": 11,
+  "airflow_quality_gate_blocked_tasks_verified": 8,
+  "airflow_unchanged_publication_checksums_verified": 4
+}

@@ -1,0 +1,16 @@
+{
+  "duplicate_rows_replayed": 20,
+  "bronze_rows_unchanged": 21,
+  "checkpoint_batch_before": 4,
+  "checkpoint_batch_after_replay": 5,
+  "checkpoint_batch_after_correction": 7,
+  "correction": {
+    "event_id": "d32744dcd47366842bb011f44ce93c6e6a2f9119edbfb7abb0cde418ef99e90b",
+    "item_id": "HOBBIES_1_001",
+    "original_qty": 0,
+    "corrected_qty_observed_in_bronze": 7,
+    "restored_qty_observed_in_bronze": 0,
+    "bronze_count_per_event": 1,
+    "batch_precedence_in_silver": true
+  }
+}
