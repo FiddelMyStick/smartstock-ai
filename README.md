@@ -4,9 +4,9 @@ SmartStock AI is an academic big data demonstration built around the public M5 W
 
 ## Current result
 
-The rebuilt project was operator-verified on 14 December 2026: the latest Airflow run completed with all 12 task instances successful; the Superset dashboard and four datasets were visible; OpenMetadata registration reported 15 tables and 14 lineage edges. These are VM observations supplied during the project session, not a guarantee that the VM is currently running. See [results and limitations](docs/results.md).
+The rebuilt project was operator-verified, the latest Airflow run completed with all 12 task instances successful; the Superset dashboard and four datasets were visible; OpenMetadata registration reported 15 tables and 14 lineage edges. These are VM observations supplied during the project session, not a guarantee that the VM is currently running. See [results and limitations](docs/results.md).
 
-The integrated lakehouse path is intentionally bounded to 100 CA_1 product/store series. Separate experiments cover 1,000-series Spark processing and the 30,490-series M5 forecasting benchmark. Full 30,490-series Spark lakehouse ingestion was not run. Forecast and inventory outputs are demonstrations, not production recommendations.
+The integrated lakehouse path is intentionally bounded to 100 CA_1 product/store series. Separate experiments cover 1,000-series Spark processing and the 30,490-series M5 forecasting benchmark. Full 30,490-series Spark lakehouse ingestion was not run (Due to the lack of raw performance). Forecast and inventory outputs are demonstrations, not production recommendations).
 
 ## Quick start
 
