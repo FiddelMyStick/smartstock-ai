@@ -35,7 +35,5 @@ See [operations](docs/OPERATIONS.md) for access, run and shutdown guidance, and 
 - [Clean rebuild](docs/REBUILD.md): reproduce the lakehouse, CDC demo, dashboards and catalog from a fresh checkout.
 - [Demo walkthrough](docs/demo_walkthrough.md): suggested UI presentation order.
 - [Improvement roadmap](docs/improvement_roadmap.md): optional future work.
-- [GitHub handoff](docs/GITHUB_PUSH_GUIDE.md): connect this checkout to the team repository.
-- [Contribution log](docs/contribution_log.md): team work record.
 
 Detailed sprint notes and acceptance artifacts are retained under `docs/sprint_*.md` and `livrables/preuves/`.

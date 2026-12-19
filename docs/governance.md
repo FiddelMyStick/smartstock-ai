@@ -42,7 +42,7 @@ flowchart LR
     Gold --> Eval["Chronological model evaluation"] --> MLflow["MLflow run / model"] --> Dash["Dashboard report"]
 ```
 
-![Data Lineage Diagram](docs/images/lineage.jpg)
+![Data Lineage Diagram](images/lineage.jpg)
 
 ## Minimization and purpose
 

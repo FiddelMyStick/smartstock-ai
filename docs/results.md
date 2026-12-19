@@ -31,41 +31,41 @@ All charts below are generated directly from the verified evidence files in `liv
 
 ### M5 Hierarchical Benchmark (Sprint 2)
 
-[../livrables/preuves/Images/01_m5_benchmark_wrmsse.png]
+<img src="../livrables/preuves/Images/01_m5_benchmark_wrmsse.png" alt="M5 hierarchical benchmark WRMSSE" width="100%">
 
 *Source: `livrables/preuves/sprint2/benchmark_m5.json` (`code_revision: d28fe9a0aed7411d6436dac68cea6e9e72121544`, runtime 47.75 s). Note: an earlier roadmap summary cited in `Rapport_technique_SmartStock_AI.pdf` p. 17 reported slightly different tree-model numbers; the Sprint 2 JSON above is the authoritative run that matches both `0.8542` (`naive_28` mean) and `0.7803` (`random_forest` fold `1913`).*
 
-[../livrables/preuves/Images/02_m5_hierarchy_wrmsse_heatmap.png]
+<img src="../livrables/preuves/Images/02_m5_hierarchy_wrmsse_heatmap.png" alt="M5 hierarchy WRMSSE heatmap" width="100%">
 
 *Source: `livrables/preuves/sprint2/aggregate_accuracy.csv` (180 rows = 12 M5 hierarchy levels Ã— 5 models Ã— 3 rolling cutoffs). Boxed cells indicate the lowest mean WRMSSE at each level.*
 
 ### Spark Scale & Integrated 100-Series Lakehouse
 
-[../livrables/preuves/Images/03_spark_scale_comparison.png]
+<img src="../livrables/preuves/Images/03_spark_scale_comparison.png" alt="Spark scale comparison" width="100%">
 
 *Source: `livrables/preuves/roadmap/scale_report.json` (run `261212225255`: Bronze, Silver & Gold timings, sampled `docker stats` peak memory, cumulative disk footprint; all stages exit code `0`, `quarantine_rows: 0`).*
 
-[../livrables/preuves/Images/04_lakehouse_100series_metrics.png]
+<img src="../livrables/preuves/Images/04_lakehouse_100series_metrics.png" alt="100-series lakehouse forecast metrics" width="100%">
 
 *Source: `livrables/preuves/forecast_metrics_latest.json` (182,800 train / 2,800 validation / 2,800 test rows; `random_forest` selected on validation MAE).*
 
-[../livrables/preuves/Images/05_lakehouse_audit_and_coverage.png]
+<img src="../livrables/preuves/Images/05_lakehouse_audit_and_coverage.png" alt="Lakehouse audit and missing price coverage" width="100%">
 
 *Source: `livrables/preuves/pipeline_audit_latest.json` and `livrables/preuves/roadmap/coverage_report.json`. Missing weekly prices account for 16.17% (100 HOBBIES series) and 20.52% (1,000 HOBBIES+HOUSEHOLD series), with zero duplicate business keys.*
 
 ### Orchestration, Quality Gate & Reliability (Sprints 3â€“4)
 
-[../livrables/preuves/Images/06_airflow_sprint3_orchestration.png]
+<img src="../livrables/preuves/Images/06_airflow_sprint3_orchestration.png" alt="Airflow Sprint 3 orchestration" width="100%">
 
 *Source: `livrables/preuves/sprint3/final-tasks.json`, `gate-tasks.json`, `gate-evidence.json`, and `gate-checksums.txt`.*
 
-[../livrables/preuves/Images/07_cdc_and_alert_lifecycle.png]
+<img src="../livrables/preuves/Images/07_cdc_and_alert_lifecycle.png" alt="CDC idempotence and Prometheus alert lifecycle" width="100%">
 
 *Source: `livrables/preuves/sprint4/cdc-before.json`, `cdc-after-replay.json`, `cdc-after-correction.json`, `cdc-verification.json`, and `alert-lifecycle.json`.*
 
 ### Replenishment What-If Interface (Sprint 5)
 
-[../livrables/preuves/Images/08_replenishment_whatif_scenarios.png]
+<img src="../livrables/preuves/Images/08_replenishment_whatif_scenarios.png" alt="Replenishment what-if scenarios" width="100%">
 
 *Source: `livrables/preuves/sprint4/interface-recette.json`, `livrables/preuves/sprint5/interface-recette.json`, and `livrables/Rapport_technique_SmartStock_AI.pdf` p. 17.*
 
