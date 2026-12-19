@@ -1,4 +1,4 @@
-# Results, status and limits
+﻿# Results, status and limits
 
 ## Latest rebuilt demo
 
@@ -6,10 +6,10 @@ The following state was observed on the project VM, after migrating into the can
 
 | Check | Observed result |
 | ----- | ----- |
-| Airflow `smartstock_finite_pipeline` | Latest manually triggered run succeeded; all 12 task instances succeeded in 3m 51s (`marwa_sprint3_final`: 12/12 succeeded in 4m 49s, `2026-12-13T11:26:49Z`–`11:30:38Z`). |
+| Airflow `smartstock_finite_pipeline` | Latest manually triggered run succeeded; all 12 task instances succeeded in 3m 51s (`marwa_sprint3_final`: 12/12 succeeded in 4m 49s, `2026-12-13T11:26:49Z`â€“`11:30:38Z`). |
 | Superset | `SmartStock AI` dashboard and four views (`sales_overview`: 1,913 rows; `products`: 27,400; `forecast_accuracy`: 84; `simulated_inventory`: 100) were visible after provisioning. |
 | OpenMetadata | Registration reported 15 tables and 14 lineage edges (updated from 14 tables / 13 edges in the `2026-12-12` `recette_services.json` snapshot once `quarantine.sales` was registered). |
-| CDC stream | Controlled replay produced 20 synthetic events; active Bronze row count stayed constant at 21 across Delta versions 4 → 5 → 7. |
+| CDC stream | Controlled replay produced 20 synthetic events; active Bronze row count stayed constant at 21 across Delta versions 4 â†’ 5 â†’ 7. |
 | Final HTTP recette (`2026-12-13`) | All 7 services returned HTTP `200` (`fastapi`, `airflow`, `superset`, `grafana`, `prometheus`, `mlflow`, `openmetadata`); 0 browser JS errors. |
 
 These are operator-observed VM results from this project session. A successful past run does not imply that services are currently running.
@@ -21,9 +21,9 @@ These are operator-observed VM results from this project session. A successful p
 | Integrated lakehouse | 191,300 daily rows across 100 `CA_1` product/store series; 191,300 valid Silver rows (202,130 units); 1 deliberately invalid synthetic replay row quarantined; 188,500 complete-feature rows; 100 next-day forecasts (`random_forest`, test MAE `1.1448`, RMSE `2.6595`, WAPE `0.9245`). | Demonstration subset, not all M5 series. |
 | Spark scale experiment | 1,913,000 rows across 1,000 series in 137.04 s; sampled peak container memory 4.44 GiB (4.50 GiB limit); 273.70 MiB output (vs. 108.43 s, 3.16 GiB, 28.05 MiB for 100 series). | Separate scale run; not the integrated dashboard dataset. |
 | M5 forecasting benchmark | Three chronological 28-day cutoffs (`d1857`, `d1885`, `d1913`), 12 hierarchy levels (42,840 total series), and per-series RMSSE/weighted RMSSE; 642,600 series/fold RMSSE rows and 180 hierarchy/fold rows. | Benchmark is a separate workload from the 100-series lakehouse run. |
-| Forecast comparison | Mean WRMSSE `0.854199` for seasonal-naive J-28 (`naive_28`) over the three rolling cutoffs (`sprint2/benchmark_m5.json`, rev. `d28fe9a0`). Random Forest scored `0.780277` on the labeled public validation window `d1914–d1941` (fold `1913`). | Different summaries/cutoffs; do not compare them as though they were the same evaluation. |
-| M5 output | 30,490 item/store forecasts for `d1942–d1969` and a 60,980-row competition-style submission. | The supplied evaluation file has no actual labels for `d1942–d1969`, so these forecasts are not scored. |
-| Replenishment what-if | For `HOBBIES_1_019` at `CA_1`, the UI suggests 67 units at a 2-day lead time and 95 at 5 days (28-unit simulated shortfall before delivery); exported draft edited from 67 → 71 units. Across 100 series at 4-day lead / 9-day target (12 on hand, 3 on order), the batch scenario suggests 742 units with 10 shortages before delivery. | Simulated scenario; not live operational inventory. |
+| Forecast comparison | Mean WRMSSE `0.854199` for seasonal-naive J-28 (`naive_28`) over the three rolling cutoffs (`sprint2/benchmark_m5.json`, rev. `d28fe9a0`). Random Forest scored `0.780277` on the labeled public validation window `d1914â€“d1941` (fold `1913`). | Different summaries/cutoffs; do not compare them as though they were the same evaluation. |
+| M5 output | 30,490 item/store forecasts for `d1942â€“d1969` and a 60,980-row competition-style submission. | The supplied evaluation file has no actual labels for `d1942â€“d1969`, so these forecasts are not scored. |
+| Replenishment what-if | For `HOBBIES_1_019` at `CA_1`, the UI suggests 67 units at a 2-day lead time and 95 at 5 days (28-unit simulated shortfall before delivery); exported draft edited from 67 â†’ 71 units. Across 100 series at 4-day lead / 9-day target (12 on hand, 3 on order), the batch scenario suggests 742 units with 10 shortages before delivery. | Simulated scenario; not live operational inventory. |
 
 ## Visual evidence figures
 
@@ -37,7 +37,7 @@ All charts below are generated directly from the verified evidence files in `liv
 
 [../livrables/preuves/Images/02_m5_hierarchy_wrmsse_heatmap.png]
 
-*Source: `livrables/preuves/sprint2/aggregate_accuracy.csv` (180 rows = 12 M5 hierarchy levels × 5 models × 3 rolling cutoffs). Boxed cells indicate the lowest mean WRMSSE at each level.*
+*Source: `livrables/preuves/sprint2/aggregate_accuracy.csv` (180 rows = 12 M5 hierarchy levels Ã— 5 models Ã— 3 rolling cutoffs). Boxed cells indicate the lowest mean WRMSSE at each level.*
 
 ### Spark Scale & Integrated 100-Series Lakehouse
 
@@ -53,7 +53,7 @@ All charts below are generated directly from the verified evidence files in `liv
 
 *Source: `livrables/preuves/pipeline_audit_latest.json` and `livrables/preuves/roadmap/coverage_report.json`. Missing weekly prices account for 16.17% (100 HOBBIES series) and 20.52% (1,000 HOBBIES+HOUSEHOLD series), with zero duplicate business keys.*
 
-### Orchestration, Quality Gate & Reliability (Sprints 3–4)
+### Orchestration, Quality Gate & Reliability (Sprints 3â€“4)
 
 [../livrables/preuves/Images/06_airflow_sprint3_orchestration.png]
 
@@ -85,6 +85,6 @@ All charts below are generated directly from the verified evidence files in `liv
 
 - Missing weekly prices (`16.17%` on 100 HOBBIES series, `20.52%` on 1,000 series) affect revenue calculations when aggregated without price imputation.
 
-- Evaluation labels for `d1942–d1969` are unavailable in the supplied M5 files, so the 30,490 final forecasts are verified for shape/completeness rather than accuracy.
+- Evaluation labels for `d1942â€“d1969` are unavailable in the supplied M5 files, so the 30,490 final forecasts are verified for shape/completeness rather than accuracy.
 
 - The 1,000-series Spark run peaked at `4.44 GiB` against a `4.50 GiB` container limit; full 30,490-series Spark lakehouse processing remains outside the VM memory budget.
