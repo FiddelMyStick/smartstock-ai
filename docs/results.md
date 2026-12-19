@@ -31,7 +31,7 @@ All charts below are generated directly from the verified evidence files in `liv
 
 ### M5 Hierarchical Benchmark (Sprint 2)
 
-[../livrables/preuves/Images/01_m5_benchmark_wrmsse.png]
+(livrables/preuves/Images/01_m5_benchmark_wrmsse.png)
 
 *Source: `livrables/preuves/sprint2/benchmark_m5.json` (`code_revision: d28fe9a0aed7411d6436dac68cea6e9e72121544`, runtime 47.75 s). Note: an earlier roadmap summary cited in `Rapport_technique_SmartStock_AI.pdf` p. 17 reported slightly different tree-model numbers; the Sprint 2 JSON above is the authoritative run that matches both `0.8542` (`naive_28` mean) and `0.7803` (`random_forest` fold `1913`).*
 
