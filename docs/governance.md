@@ -21,13 +21,28 @@ This is an academic demonstration owned by the three-person project team. It pro
 
 ## Lineage
 
-```text
-M5 raw CSV ── Spark batch ──> batch Bronze ─┐
-                                            ├─ reconcile by event_id ─> Silver ─> Gold facts/features
-Replay script ─> PostgreSQL ─> Debezium ─> Kafka ─> stream Bronze ─┘              └─> model + risk outputs
-                                                                    └─> quarantine + quality report
-Gold features ─> chronological model evaluation ─> MLflow run/model ─> dashboard report
+```mermaid
+flowchart LR
+    subgraph Batch["Batch Ingestion"]
+        CSV["M5 raw CSV"] --> Spark["Spark batch"] --> BB[("Batch Bronze")]
+    end
+
+    subgraph Streaming["Streaming Ingestion (CDC)"]
+        Replay["Replay script"] --> PG[("PostgreSQL")] --> Deb["Debezium"] --> Kafka["Kafka"] --> SB[("Stream Bronze")]
+    end
+
+    BB --> Reconcile{"Reconcile by event_id"}
+    SB --> Reconcile
+
+    Reconcile --> Silver[("Silver")]
+    Reconcile -.->|failed checks| Quarantine["Quarantine + quality report"]
+
+    Silver --> Gold[("Gold facts / features")]
+    Gold --> Risk["Model + risk outputs"]
+    Gold --> Eval["Chronological model evaluation"] --> MLflow["MLflow run / model"] --> Dash["Dashboard report"]
 ```
+
+![Data Lineage Diagram](docs/images/lineage.jpg)
 
 ## Minimization and purpose
 
@@ -54,10 +69,6 @@ Gold features ─> chronological model evaluation ─> MLflow run/model ─> das
 - The demonstration deliberately inserts one negative quantity. Therefore, a failed aggregate GX success flag is expected evidence that the rule detected the invalid Bronze record; the row is excluded from Silver and retained in quarantine.
 - Each run writes quality and forecast JSON reports under `data/lakehouse/reports/`. MLflow records the training split, features, parameters, candidate metrics and selected Spark model.
 - Use source code and run reports together when presenting results; the bounded sample and synthetic stream limit external validity.
-
-## Retention and deletion
-
-For the assessment, keep raw input, Delta tables, Docker named volumes, checkpoints, reports and MLflow artifacts only while they are needed to reproduce the demo. After grading, stop the stack and remove project data/volumes only after the team has saved approved evidence and no longer needs reproduction. This workspace has no automatic expiry job, so the VM owner is responsible for the cleanup date. Never use `docker compose down -v` during normal operation; it permanently removes the PostgreSQL and Kafka named volumes.
 
 ## Limitations
 

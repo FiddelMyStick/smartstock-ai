@@ -15,4 +15,4 @@ This catalog records the main data products without adding another stateful serv
 
 ## Stewardship and lineage
 
-The three-person project team is the steward. Source and derived datasets are for this academic demonstration, not operational replenishment. See [governance.md](governance.md) for classification, retention, access, privacy, and deletion controls, and [architecture.md](architecture.md) for event identity, table contracts, model split, and risk assumptions.
+The three-person project team is the steward. Source and derived datasets are for this demonstration, not operational replenishment. See [governance.md](governance.md) for classification, retention, access, privacy, and deletion controls, and [architecture.md](architecture.md) for event identity, table contracts, model split, and risk assumptions.

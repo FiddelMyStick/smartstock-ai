@@ -8,4 +8,5 @@ SQLALCHEMY_DATABASE_URI = "sqlite:////app/superset_home/superset.db"
 WTF_CSRF_ENABLED = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-TALISMAN_ENABLED = False  # This demo listens only on loopback through SSH.
+TALISMAN_ENABLED = False  # This demo listens only on loopback through SSH. Enable Talisman if you want to expose
+                          # the demo to the public internet.

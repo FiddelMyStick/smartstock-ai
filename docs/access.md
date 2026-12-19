@@ -1,6 +1,6 @@
 # Service accounts and credential storage
 
-This file maps service account names to their credential variables. It intentionally contains **no password or token values**. The real values belong in the ignored, owner-readable `.env` file on the host, or in the team's password manager. `.env.example` contains placeholder values only. Never paste `.env` into chat, commit it, or attach it to a report.
+This file maps service account names to their credential variables. It intentionally contains **no password or token values**. The real values belong in the ignored, owner-readable `.env` file on the host, or in the team's password manager. `.env.example` contains placeholder values only.
 
 | Service | Login name / role | Secret variable or source |
 |---|---|---|

@@ -1,12 +1,12 @@
-# Journal de contribution — finalisation de SmartStock AI
+# Journal de contribution - SmartStock AI
 
-Ce journal décrit ma contribution à la finalisation de SmartStock AI, les vérifications effectuées et leurs résultats. Le périmètre de référence est la démonstration existante sur 100 couples produit–magasin du magasin CA_1.
+Ce journal décrit la contribution à la finalisation de SmartStock AI, les vérifications effectuées et leurs résultats. Le périmètre de référence est la démonstration existante sur 100 couples produit–magasin du magasin CA_1.
 
 ## Point de départ
 
 Le cahier des charges décrit un pipeline Lambda et médaillon, une prévision de la demande à J+1, un tableau de bord métier et un dispositif de supervision. Les exigences de recette viennent du cahier des charges. La feuille de route du groupe propose aussi des extensions, dont un essai sur 1 000 séries et une évaluation de type compétition M5.
 
-Les chiffres suivants figurent dans le README et le plan existants. Ils correspondent à une exécution antérieure de l’équipe.
+Les chiffres suivants figurent dans le README et le plan existants. Ils correspondent à une exécution antérieure.
 
 | Vérification antérieure | Résultat documenté |
 | --- | --- |
@@ -19,6 +19,7 @@ Les chiffres suivants figurent dans le README et le plan existants. Ils correspo
 
 La régression linéaire réduit le MAE d’environ 14,7 % sur cet échantillon. Les événements CDC sont rejoués depuis l’historique M5 et les niveaux de stock sont simulés.
 
+# TODO
 ## Travaux de finalisation
 
 1. Reproduire la démo à partir d’un checkout et d’une configuration propres. Vérifier les sorties Delta, le parcours d’une vente rejouée, la quarantaine et l’absence de double comptage après relance.
@@ -28,6 +29,7 @@ La régression linéaire réduit le MAE d’environ 14,7 % sur cet échantillon.
 5. Vérifier les tâches finies, les relances et l’échec contrôlé dans Airflow. Garder le consommateur streaming dans un service indépendant.
 6. Couvrir les quatre vues métier du cahier des charges dans Superset. Ajouter les métriques et alertes techniques manquantes dans Prometheus et Grafana. Vérifier le catalogue et les mesures de gouvernance, de sécurité et de protection des données.
 7. Répéter la démonstration et rassembler le dépôt, le rapport technique, la présentation, les preuves et la fiche de contribution.
+# TODO
 
 ## Journal des vérifications
 
@@ -38,7 +40,7 @@ La régression linéaire réduit le MAE d’environ 14,7 % sur cet échantillon.
 | Connexion indépendante au serveur | Vérifiée | Accès SSH à la VM avec la clé publique dédiée |
 | Recette et résultats de finalisation | Exécutés | Instance de recette isolée; pièces de preuve conservées dans `livrables/preuves/` |
 
-## Réalisation et résultats du 12 décembre 2026
+## Réalisation et résultats
 
 À cette étape historique, le code source et l’instance de recette étaient dans des checkouts distincts. Le dépôt unifié `smartstock-ai-release` est désormais le checkout de référence; les chemins et la procédure actuelle figurent dans [operations](OPERATIONS.md) et [rebuild](REBUILD.md).
 
@@ -156,7 +158,7 @@ Le scénario de réapprovisionnement a été testé dans le navigateur, de la s�
 
 ## Clôture du Sprint 5
 
-J’ai ajouté au tableau de bord un classement des ruptures avec leur motif, un comparateur A/B et un brouillon de commande par magasin. La comparaison affiche côte à côte les scénarios à 2 et 5 jours, avec des suggestions de **67 et 95 unités** pour HOBBIES_1_019. Le brouillon permet d’ajuster la quantité retenue avant l’export CSV. La recette navigateur vérifie, par exemple, l’export d’une suggestion de **67 unités** avec une quantité retenue de **71**.
+ Ajouté au tableau de bord un classement des ruptures avec leur motif, un comparateur A/B et un brouillon de commande par magasin. La comparaison affiche côte à côte les scénarios à 2 et 5 jours, avec des suggestions de **67 et 95 unités** pour HOBBIES_1_019. Le brouillon permet d’ajuster la quantité retenue avant l’export CSV. La recette navigateur vérifie, par exemple, l’export d’une suggestion de **67 unités** avec une quantité retenue de **71**.
 
 Le [rapport du Sprint 5](sprint_5_reapprovisionnement.md) détaille le parcours de démo et renvoie à la preuve de test.
 
