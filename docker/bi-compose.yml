@@ -14,6 +14,36 @@ services:
       retries: 20
     mem_limit: 768m
 
+  bi-credential-sync:
+    image: postgres:16.16-alpine
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        PGPASSWORD="$$POSTGRES_PASSWORD" psql \
+          --host=bi-db \
+          --username=smartstock_publish \
+          --dbname=smartstock_bi \
+          --set=ON_ERROR_STOP=1 \
+          --command="ALTER ROLE smartstock_publish PASSWORD '$$POSTGRES_PASSWORD';"
+        if PGPASSWORD="$$POSTGRES_PASSWORD" psql \
+          --host=bi-db --username=smartstock_publish --dbname=smartstock_bi \
+          --tuples-only --no-align --command \
+          "SELECT 1 FROM pg_roles WHERE rolname='smartstock_reader'" | grep -q '^1$'; then
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql \
+            --host=bi-db --username=smartstock_publish --dbname=smartstock_bi \
+            --set=ON_ERROR_STOP=1 \
+            --command="ALTER ROLE smartstock_reader LOGIN PASSWORD '$$SMARTSTOCK_BI_READER_PASSWORD';"
+        fi
+    environment:
+      POSTGRES_USER: smartstock_publish
+      POSTGRES_DB: smartstock_bi
+      POSTGRES_PASSWORD: ${SMARTSTOCK_BI_PASSWORD:?Set SMARTSTOCK_BI_PASSWORD in .env}
+      SMARTSTOCK_BI_READER_PASSWORD: ${SMARTSTOCK_BI_READER_PASSWORD:?Set SMARTSTOCK_BI_READER_PASSWORD in .env}
+    depends_on:
+      bi-db:
+        condition: service_healthy
+    restart: "no"
+
   superset:
     image: smartstock-superset:6.1.0
     build:
@@ -54,6 +84,8 @@ services:
     depends_on:
       bi-db:
         condition: service_healthy
+      bi-credential-sync:
+        condition: service_completed_successfully
     mem_limit: 3500m
 
   bi-dashboard:

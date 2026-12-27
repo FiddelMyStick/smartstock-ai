@@ -33,6 +33,37 @@ services:
     mem_limit: 768m
     restart: unless-stopped
 
+  source-credential-sync:
+    image: postgres:16.16-alpine
+    profiles: [stream]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        PGPASSWORD="$$POSTGRES_PASSWORD" psql \
+          --host=postgres-source \
+          --username="$POSTGRES_USER" \
+          --dbname="$POSTGRES_DB" \
+          --set=ON_ERROR_STOP=1 \
+          --set=cdc_user="$$POSTGRES_CDC_USER" \
+          --set=cdc_password="$$POSTGRES_CDC_PASSWORD" \
+          --set=app_user="$$POSTGRES_APP_USER" \
+          --set=app_password="$$POSTGRES_APP_PASSWORD" <<'SQL'
+        ALTER ROLE :"cdc_user" WITH LOGIN REPLICATION PASSWORD :'cdc_password';
+        ALTER ROLE :"app_user" WITH LOGIN PASSWORD :'app_password';
+        SQL
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartstock_source}
+      POSTGRES_USER: ${POSTGRES_USER:-smartstock_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_CDC_USER: ${POSTGRES_CDC_USER:-smartstock_cdc}
+      POSTGRES_CDC_PASSWORD: ${POSTGRES_CDC_PASSWORD:?Set POSTGRES_CDC_PASSWORD in .env}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-smartstock_replay}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}
+    depends_on:
+      postgres-source:
+        condition: service_healthy
+    restart: "no"
+
   kafka:
     image: apache/kafka:4.3.1
     profiles: [stream]
@@ -482,6 +513,8 @@ services:
     depends_on:
       kafka-connect:
         condition: service_healthy
+      source-credential-sync:
+        condition: service_completed_successfully
     volumes:
       - ./scripts:/opt/smartstock/scripts:ro
       - ./debezium:/opt/smartstock/debezium:ro

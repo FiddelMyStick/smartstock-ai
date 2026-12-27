@@ -56,7 +56,7 @@
       }
     },
     "selected_model": "random_forest",
-    "model_run_id": "cd7ae512636242e686c38225b279d7ba",
+    "model_run_id": "8d92f44b89a64dfcb28bce1f45affe58",
     "forecast_rows": 100,
     "forecast_date": "2016-04-25",
     "risk_example": {

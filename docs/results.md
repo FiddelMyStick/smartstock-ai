@@ -12,6 +12,7 @@ The following state was observed on the project VM, after migrating into the can
 | CDC stream | Controlled replay produced 20 synthetic events; active Bronze row count stayed constant at 21 across Delta versions 4 â†’ 5 â†’ 7. |
 | Final HTTP recette | All 7 services returned HTTP `200` (`fastapi`, `airflow`, `superset`, `grafana`, `prometheus`, `mlflow`, `openmetadata`); 0 browser JS errors. |
 | Clean independent reproduction | Rebuilt in an isolated checkout; 191,300 Silver rows remained unique, 20 replay events matched the batch, one invalid row was quarantined, and the 100-series forecast verification completed. |
+| Fresh 27 December 2026 reproduction | Repeated the 100-series lakehouse on the merged repository; 191,300 Silver rows remained unique, 20 replay events matched, 1 invalid row was quarantined, and OpenMetadata registered 15 tables and 14 lineage edges. The selected model remained Random Forest and the core metrics matched the prior clean result. |
 
 These are operator-observed VM results from this project session. A successful past run does not imply that services are currently running.
 

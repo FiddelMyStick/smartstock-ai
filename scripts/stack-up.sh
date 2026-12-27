@@ -20,10 +20,12 @@ PROJECT="${COMPOSE_PROJECT_OVERRIDE:-${SMARTSTOCK_COMPOSE_PROJECT:-smartstock-ai
 CATALOG_PROJECT="${CATALOG_PROJECT_OVERRIDE:-${SMARTSTOCK_CATALOG_PROJECT:-smartstock-ai-catalog}}"
 
 MAIN=(docker compose -p "$PROJECT" --project-directory "$RUNTIME" -f "$RUNTIME/docker-compose.yml" -f "$RUNTIME/docker/bi-compose.yml")
-SERVICES=(postgres-source kafka kafka-connect spark-master spark-worker spark-streaming mlflow-server dashboard airflow prometheus grafana blackbox-exporter bi-db superset)
+SERVICES=(postgres-source source-credential-sync kafka kafka-connect spark-master spark-worker spark-streaming mlflow-server dashboard airflow prometheus grafana blackbox-exporter bi-db bi-credential-sync superset)
 
 printf 'Starting SmartStock persistent services from %s (Compose project: %s)\n' "$RUNTIME" "$PROJECT"
 "${MAIN[@]}" --profile '*' up -d "${SERVICES[@]}"
+printf 'Reconnecting MLflow, Dashboard and Superset to the selected Compose network\n'
+"${MAIN[@]}" --profile '*' up -d --force-recreate mlflow-server dashboard superset
 
 CATALOG_OVERLAY=""
 if [[ -n "${SMARTSTOCK_CATALOG_OVERLAY:-}" && -f "$RUNTIME/docker/$SMARTSTOCK_CATALOG_OVERLAY" ]]; then

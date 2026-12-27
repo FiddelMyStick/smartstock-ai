@@ -2,7 +2,59 @@
 
 Use this order for a short live demonstration. The demo uses public historical M5 data and synthetic replay events. Describe all forecasts and stock quantities as academic outputs or simulated what-if estimates.
 
+## Prepare the live VM
+
+Use the CLI for a repeatable sequence:
+
+```bash
+cd /home/archer/smartstock-ai
+./scripts/stack-status.sh
+./scripts/stack-up.sh
+./scripts/stack-status.sh
+```
+
+GUI alternative:
+
+1. Open VS Code in `/home/archer/smartstock-ai`.
+2. Open a terminal.
+3. Run `./scripts/stack-up.sh`.
+4. Use `./scripts/stack-status.sh` to confirm that the service containers are running.
+5. Open the SSH-forwarded browser URLs below.
+
+Before a demo, confirm Docker DNS and data counts:
+
+```bash
+docker exec smartstock-ai-airflow-1 getent hosts mlflow-server spark-master spark-worker
+docker exec smartstock-ai-kafka-connect-1 curl -fsS \
+  http://localhost:8083/connectors/smartstock-sales-postgres/status
+```
+
 ## 1. Show the end-to-end run
+
+CLI trigger:
+
+```bash
+docker compose -p smartstock-ai stop spark-streaming
+docker compose -p smartstock-ai --profile '*' run --rm -T spark-batch
+docker compose -p smartstock-ai --profile '*' up -d spark-streaming
+docker compose -p smartstock-ai --profile '*' run --rm -T \
+  -e REPLAY_EVENTS=20 \
+  -e REPLAY_DELAY_SECONDS=0 \
+  -e REPLAY_INJECT_INVALID=true \
+  spark-replay
+docker compose -p smartstock-ai stop spark-streaming
+docker compose -p smartstock-ai --profile '*' exec -T airflow \
+  airflow dags trigger smartstock_finite_pipeline
+```
+
+GUI trigger:
+
+1. Open Airflow at `http://localhost:8080`.
+2. Open `smartstock_finite_pipeline`.
+3. Confirm the previous run is not active.
+4. Use the play-button menu and choose **Trigger DAG**.
+5. Refresh Graph view and wait for all tasks to become green.
+6. Open `train_forecast` or `publish_superset` if explaining retries or publication.
 
 Open Airflow (`http://localhost:8080`) and select `smartstock_finite_pipeline`. Show the successful run and its task graph. Explain the stages in order: source preflight, M5 Bronze ingestion, Bronze audit, quality/quarantine and Silver reconciliation, Gold tables, forecast features, model evaluation, replenishment publication, publication audit, Superset publication, and final report.
 
@@ -20,12 +72,30 @@ Open the SmartStock UI (`http://localhost:8501/`) for the business overview, the
 
 Open Superset (`http://localhost:8088/superset/dashboard/smartstock-ai/`) and show its published sales, price-coverage, product/category and forecast datasets. Explain that it reads published BI views rather than querying Spark interactively.
 
+If a fresh browser session is needed, open the Superset login and use the `admin` account with `SMARTSTOCK_SUPERSET_ADMIN_PASSWORD` from the host `.env`. For an existing Superset metadata volume, preserve the matching `SUPERSET_SECRET_KEY`; changing the key while keeping encrypted metadata requires removing `smartstock-ai_smartstock-superset-home` and reprovisioning.
+
 ## 4. Show platform health and experiment tracking
 
 - Grafana (`http://localhost:3000`): service probes, pipeline and alert panels.
 - Prometheus (`http://localhost:9090`): the underlying probe/alert state.
 - MLflow (`http://localhost:5000`): forecast run parameters, metrics and selected artifact.
 - Spark master (`http://localhost:8081`): cluster status, if forwarded.
+
+CLI health check:
+
+```bash
+for url in \
+  http://127.0.0.1:8501/health \
+  http://127.0.0.1:8080/api/v2/monitor/health \
+  http://127.0.0.1:8088/health \
+  http://127.0.0.1:3000/api/health \
+  http://127.0.0.1:9090/-/healthy \
+  http://127.0.0.1:5000/health \
+  http://127.0.0.1:8083/connectors \
+  http://127.0.0.1:8081/; do
+  curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' "$url"
+done
+```
 
 ## Claims to keep precise
 
