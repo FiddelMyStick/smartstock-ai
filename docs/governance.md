@@ -2,7 +2,7 @@
 
 ## Scope and ownership
 
-This is an academic demonstration owned by the three-person project team. It processes the M5 public competition dataset and synthetic replay events. It does not process customer identities, customer transactions, employee records, supplier records, or real inventory. The project makes no GDPR compliance certification claim; the controls below document the limited scope and safe handling for this demo.
+This is an academic demonstration, it processes the M5 public competition dataset and synthetic replay events. It does not process customer identities, customer transactions, employee records, supplier records, or real inventory. The project makes no GDPR compliance certification claim; the controls below document the limited scope and safe handling for this demo.
 
 ## Data inventory and classification
 

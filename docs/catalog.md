@@ -1,6 +1,6 @@
 # SmartStock lightweight data catalog
 
-This catalog records the main data products without adding another stateful service to the demo. Physical paths are relative to `data/lakehouse/`; all generated data is excluded from Git.
+This catalog records the main data products without adding another stateful service to the demo. Physical paths are relative to `data/lakehouse/`; all generated data is excluded from Git. (you can still take the dataset from our releases and add it)
 
 | Product | Layer/path | Grain and key | Important fields | Producer | Quality/access notes |
 |---|---|---|---|---|---|
@@ -15,4 +15,4 @@ This catalog records the main data products without adding another stateful serv
 
 ## Stewardship and lineage
 
-The three-person project team is the steward. Source and derived datasets are for this demonstration, not operational replenishment. See [governance.md](governance.md) for classification, retention, access, privacy, and deletion controls, and [architecture.md](architecture.md) for event identity, table contracts, model split, and risk assumptions.
+Source and derived datasets are for this demonstration, not operational replenishment. See [governance.md](governance.md) for classification, retention, access, privacy, and deletion controls, and [architecture.md](architecture.md) for event identity, table contracts, model split, and risk assumptions.

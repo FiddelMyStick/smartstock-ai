@@ -4,9 +4,9 @@ SmartStock AI is an academic big data demonstration built around the public M5 W
 
 ## Current result
 
-The rebuilt project was operator-verified, the latest Airflow run completed with all 12 task instances successful; the Superset dashboard and four datasets were visible; OpenMetadata registration reported 15 tables and 14 lineage edges. These are VM observations supplied during the project session, not a guarantee that the VM is currently running. See [results and limitations](docs/results.md).
+The rebuilt project was verified, the latest Airflow run completed with all 12 task instances successful; the Superset dashboard and four datasets were visible; OpenMetadata registration reported 15 tables and 14 lineage edges. See [results and limitations](docs/results.md).
 
-The integrated lakehouse path is intentionally bounded to 100 CA_1 product/store series. Separate experiments cover 1,000-series Spark processing and the 30,490-series M5 forecasting benchmark. Full 30,490-series Spark lakehouse ingestion was not run (Due to the lack of raw performance). Forecast and inventory outputs are demonstrations, not production recommendations).
+The integrated lakehouse path is intentionally bounded to 100 CA_1 product/store series. Separate experiments cover 1,000-series Spark processing and the 30,490-series M5 forecasting benchmark. Full 30,490-series Spark lakehouse ingestion was not run (Due to the lack of raw performance). Forecast and inventory outputs are demonstrations, not production recommendations.
 
 ## Quick start
 
@@ -20,6 +20,29 @@ chmod 1777 data/lakehouse data/checkpoints data/airflow data/mlflow
 chmod +x scripts/stack-up.sh scripts/stack-down.sh scripts/stack-status.sh
 ./scripts/stack-up.sh
 ./scripts/stack-status.sh
+```
+### Little bug
+
+If some containers are left open like here :
+
+```bash
+archer@archer:~/smartstock-marwa-clean-20261220/scripts$ docker ps
+CONTAINER ID   IMAGE                                                 COMMAND                  CREATED             STATUS                       PORTS                                NAMES
+22de7826deef   docker.getcollate.io/openmetadata/postgresql:1.12.6   "docker-entrypoint.s…"   About an hour ago   Up About an hour (healthy)   5432/tcp                             openmetadata_postgresql
+551d939d9fcf   docker.getcollate.io/openmetadata/server:1.12.6       "/bin/bash /openmeta…"   13 days ago         Up About an hour (healthy)   127.0.0.1:8585->8585/tcp, 8586/tcp   openmetadata_server
+be9dd1929357   docker.elastic.co/elasticsearch/elasticsearch:9.3.0   "/bin/tini -- /usr/l…"   13 days ago         Up About an hour (healthy)   9200/tcp, 9300/tcp                   openmetadata_elasticsearch
+archer@archer:~/smartstock-marwa-clean-20261220/scripts$
+```
+
+Use this cmd to stop them : (ofc use your project's name file to do it) :
+
+```bash
+cd /home/archer/projects/smartstock-ai-release
+docker compose -p smartstock-ai-catalog \
+  --project-directory "$PWD" \
+  -f data/openmetadata/upstream.yml \
+  -f docker/openmetadata.local.yml \
+  stop
 ```
 
 See [operations](docs/OPERATIONS.md) for access, run and shutdown guidance, and [rebuild](docs/REBUILD.md) for the full end-to-end reproduction sequence. Do not run `docker compose down -v` during normal operation.
@@ -36,6 +59,6 @@ The scripts deliberately require `.env` so routine lifecycle commands cannot gue
 - [Operations](docs/OPERATIONS.md): setup, service URLs, logs, backup and shutdown.
 - [Script guide](docs/SCRIPTS.md): purpose and usage of the lifecycle, verification and pipeline scripts.
 - [Clean rebuild](docs/REBUILD.md): reproduce the lakehouse, CDC demo, dashboards and catalog from a fresh checkout.
-- [Demo walkthrough](docs/demo_walkthrough.md): suggested UI presentation order.
+- [Demo walkthrough](docs/demo_walkthrough.md): How to demo.
 
 Detailed sprint notes and acceptance artifacts are retained under `docs/sprint_*.md` and `livrables/preuves/`.
