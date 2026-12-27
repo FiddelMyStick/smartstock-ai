@@ -28,6 +28,33 @@ test -s data/raw/m5/calendar.csv
 test -s data/raw/m5/sell_prices.csv
 ```
 
+## Start modes: preserve state or reproduce from zero
+
+Normal restart preserves the Docker volumes and existing Lakehouse state:
+
+```bash
+./scripts/stack-up.sh
+./scripts/stack-status.sh
+```
+
+For a genuinely fresh reproduction, stop the project and remove only project-named volumes:
+
+```bash
+docker compose -p smartstock-ai --project-directory "$PWD" \
+  -f docker-compose.yml -f docker/bi-compose.yml \
+  --profile '*' down --volumes --remove-orphans
+```
+
+Remove the separate catalog data only when a fresh OpenMetadata catalog is intended:
+
+```bash
+docker compose -p smartstock-ai-catalog --project-directory "$PWD" \
+  -f data/openmetadata/upstream.yml -f docker/openmetadata.local.yml \
+  down --volumes --remove-orphans
+```
+
+Do not run a global `docker volume prune`. It can affect unrelated containers and projects.
+
 ## 2. Provision the pinned catalog definition
 
 OpenMetadata's upstream Compose definition is a local runtime input and is excluded from Git. Download the pinned version and verify it before startup:
@@ -132,3 +159,80 @@ Inspect Airflow at port 8080, Superset at 8088, OpenMetadata at 8585, Grafana at
 - Git: `.env`, M5 files, Delta tables, checkpoints, database state and model artifacts remain ignored. Never run `docker compose down -v` as routine cleanup.
 
 For measured results and limits, see [results](results.md). For the suggested presentation order, see [demo walkthrough](demo_walkthrough.md).
+
+## Troubleshooting a fresh or reused deployment
+
+### CDC password authentication failure
+
+If Kafka Connect reports `password authentication failed for user "smartstock_cdc"` or replay fails for `smartstock_replay`, an existing PostgreSQL volume retained an older role password. `source-credential-sync` now synchronizes both source roles when Compose starts:
+
+```bash
+docker compose -p smartstock-ai --profile '*' run --rm -T source-credential-sync
+docker compose -p smartstock-ai --profile '*' run --rm -T connector-register
+```
+
+If synchronization is not available on an older checkout, update the live roles explicitly:
+
+```bash
+set -a
+source .env
+set +a
+
+docker exec smartstock-ai-postgres-source-1 psql \
+  -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+  -c "ALTER ROLE $POSTGRES_CDC_USER WITH LOGIN REPLICATION PASSWORD '$POSTGRES_CDC_PASSWORD';" \
+  -c "ALTER ROLE $POSTGRES_APP_USER WITH LOGIN PASSWORD '$POSTGRES_APP_PASSWORD';"
+```
+
+### Spark cannot resolve its hostname
+
+If Spark logs contain `UnknownHostException`, start from this checkout and recreate the cluster services:
+
+```bash
+docker compose -p smartstock-ai --profile '*' up -d --force-recreate spark-master spark-worker
+docker compose -p smartstock-ai logs --tail=80 spark-master
+docker compose -p smartstock-ai logs --tail=80 spark-worker
+```
+
+The Compose services set `SPARK_LOCAL_HOSTNAME` to `spark-master` and `spark-worker`.
+
+### MLflow or Dashboard network DNS failure
+
+If a DockerOperator task cannot resolve `mlflow-server`, recreate network-attached services:
+
+```bash
+./scripts/stack-up.sh
+docker compose -p smartstock-ai --profile '*' up -d --force-recreate mlflow-server dashboard superset
+docker exec smartstock-ai-airflow-1 getent hosts mlflow-server spark-master spark-worker
+```
+
+Then clear only the failed task in Airflow rather than rerunning every successful upstream task.
+
+### Superset invalid decryption key
+
+This occurs when `.env` changed `SUPERSET_SECRET_KEY` while an existing `smartstock-superset-home` volume retained encrypted metadata. For a fresh reproduction:
+
+```bash
+docker rm -f smartstock-ai-superset-1
+docker volume rm smartstock-ai_smartstock-superset-home
+docker compose -p smartstock-ai --profile '*' up -d superset
+```
+
+For an existing deployment, keep the same `SUPERSET_SECRET_KEY` or intentionally reset and reprovision Superset. Never keep stale encrypted metadata with a different key.
+
+### BI publisher password mismatch
+
+Synchronize reused BI roles:
+
+```bash
+set -a
+source .env
+set +a
+
+docker exec smartstock-ai-bi-db-1 psql \
+  -v ON_ERROR_STOP=1 -U smartstock_publish -d smartstock_bi \
+  -c "ALTER ROLE smartstock_publish PASSWORD '$SMARTSTOCK_BI_PASSWORD';" \
+  -c "ALTER ROLE smartstock_reader PASSWORD '$SMARTSTOCK_BI_READER_PASSWORD';"
+```
+
+The Docker Compose `bi-credential-sync` one-shot service performs this synchronization before BI publication on fresh starts.
