@@ -6,7 +6,7 @@ RUNTIME="${SMARTSTOCK_RUNTIME_DIR:-$ROOT}"
 RUNTIME="$(cd -- "$RUNTIME" && pwd -P)"
 
 if [[ ! -f "$RUNTIME/.env" ]]; then
-  printf 'Missing %s/.env. Copy .env.example to .env and set the required passwords first.\n' "$RUNTIME" >&2
+  printf 'Missing %s/.env. Run "cp .env.example .env", set unique passwords/project names, then run chmod 600 .env.\n' "$RUNTIME" >&2
   exit 2
 fi
 

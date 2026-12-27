@@ -5,10 +5,33 @@ Commands in this guide run on the Linux VM from the project checkout. The verifi
 ## Start, inspect and stop
 
 ```bash
-cd /home/archer/projects/smartstock-ai-release
+cd /home/archer/smartstock-ai
+cp .env.example .env
+chmod 600 .env
+# Edit .env; keep the real credentials local and outside Git.
 ./scripts/stack-up.sh
 ./scripts/stack-status.sh
 ```
+
+The scripts read `SMARTSTOCK_COMPOSE_PROJECT`, `SMARTSTOCK_CATALOG_PROJECT` and `SMARTSTOCK_CATALOG_OVERLAY` from `.env`. The normal checkout uses:
+
+```dotenv
+SMARTSTOCK_COMPOSE_PROJECT=smartstock-ai
+SMARTSTOCK_CATALOG_PROJECT=smartstock-ai-catalog
+SMARTSTOCK_CATALOG_OVERLAY=openmetadata.local.yml
+```
+
+For a second validation checkout on the same VM, use separate project names, a separate Docker network and a separate catalog port. The isolated overlay is optional:
+
+```dotenv
+SMARTSTOCK_COMPOSE_PROJECT=smartstock-validation
+SMARTSTOCK_CATALOG_PROJECT=smartstock-validation-catalog
+SMARTSTOCK_DOCKER_NETWORK=smartstock-validation_default
+SMARTSTOCK_CATALOG_OVERLAY=openmetadata.isolated.yml
+OPENMETADATA_PORT=18585
+```
+
+If `.env` is missing, `stack-up.sh`, `stack-status.sh` and `stack-down.sh` stop with a setup error instead of guessing which Docker project to control.
 
 The start script runs the checked-out project under Compose projects `smartstock-ai` and `smartstock-ai-catalog`; it starts long-running services, including the CDC consumer, and starts the catalog when its pinned Compose file is present. Finite jobs such as the Airflow DAG, replay producer and one-shot dashboard/catalog provisioners are run separately; see [rebuild](REBUILD.md).
 

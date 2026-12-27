@@ -24,6 +24,8 @@ chmod +x scripts/stack-up.sh scripts/stack-down.sh scripts/stack-status.sh
 
 See [operations](docs/OPERATIONS.md) for access, run and shutdown guidance, and [rebuild](docs/REBUILD.md) for the full end-to-end reproduction sequence. Do not run `docker compose down -v` during normal operation.
 
+The scripts deliberately require `.env` so routine lifecycle commands cannot guess or stop another Compose project. The default names are `smartstock-ai` and `smartstock-ai-catalog`; for an isolated copy, set `SMARTSTOCK_COMPOSE_PROJECT`, `SMARTSTOCK_CATALOG_PROJECT`, `SMARTSTOCK_DOCKER_NETWORK` and `SMARTSTOCK_CATALOG_OVERLAY` in `.env`. See [the script guide](docs/SCRIPTS.md) for every command and [operations](docs/OPERATIONS.md) for shutdown examples.
+
 ## Documentation
 
 - [Architecture and data contracts](docs/architecture.md): layers, event identity, model and simulated stock assumptions.
@@ -32,6 +34,7 @@ See [operations](docs/OPERATIONS.md) for access, run and shutdown guidance, and 
 - [Access and credentials](docs/access.md): account names and `.env` variable mapping. Real secrets stay in the ignored `.env` file or a password manager; never commit them.
 - [Results and limitations](docs/results.md): metrics, accepted scope and evidence map.
 - [Operations](docs/OPERATIONS.md): setup, service URLs, logs, backup and shutdown.
+- [Script guide](docs/SCRIPTS.md): purpose and usage of the lifecycle, verification and pipeline scripts.
 - [Clean rebuild](docs/REBUILD.md): reproduce the lakehouse, CDC demo, dashboards and catalog from a fresh checkout.
 - [Demo walkthrough](docs/demo_walkthrough.md): suggested UI presentation order.
 

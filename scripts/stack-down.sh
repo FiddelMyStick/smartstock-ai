@@ -6,7 +6,7 @@ RUNTIME="${SMARTSTOCK_RUNTIME_DIR:-$ROOT}"
 RUNTIME="$(cd -- "$RUNTIME" && pwd -P)"
 
 if [[ ! -f "$RUNTIME/.env" ]]; then
-  printf 'Missing %s/.env; refusing to guess which Compose project to stop.\n' "$RUNTIME" >&2
+  printf 'Missing %s/.env; refusing to guess which Compose project to stop. Run "cp .env.example .env", set project names/passwords, then run chmod 600 .env.\n' "$RUNTIME" >&2
   exit 2
 fi
 
