@@ -1,0 +1,12 @@
+{
+  "checkout": "/home/archer/smartstock-marwa-clean-20261220",
+  "git_origin": "https://github.com/FiddelMyStick/smartstock-ai.git",
+  "git_commit": "15fde650b15cdf70dc64adb4add7ff9c6b2f8dfb",
+  "compose_projects": [
+    "smartstock-marwa-clean",
+    "smartstock-marwa-clean-catalog"
+  ],
+  "containers_checked": 20,
+  "only_new_checkout_bind_mounts": true,
+  "no_volumes_shared_with_other_projects": true
+}

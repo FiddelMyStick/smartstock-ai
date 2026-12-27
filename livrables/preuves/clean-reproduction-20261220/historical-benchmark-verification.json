@@ -1,0 +1,9 @@
+{
+  "submission_rows": 60980,
+  "template_order_verified": true,
+  "seasonal_forecasts_checked_against_both_cutoffs": true,
+  "hierarchy_level_rows_verified": 180,
+  "series_rmsse_rows_verified": 642600,
+  "store_day_price_coverage_rows": 1120,
+  "evaluation_labels_available": false
+}

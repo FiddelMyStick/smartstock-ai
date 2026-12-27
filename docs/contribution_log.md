@@ -85,7 +85,7 @@ La recette à J+1 couvre les 100 séries CA_1 et les dates listées ci-dessus. L
 
 - [Rapport technique](../livrables/Rapport_technique_SmartStock_AI.docx)
 - [Présentation de soutenance](../livrables/Soutenance.md)
-- [Fiche de contribution individuelle](../livrables/contribution_statement.md)
+- [Procédure de reproduction indépendante](CLEAN_REPRODUCTION.md)
 - [Manifeste d’audit](../livrables/preuves/pipeline_audit_latest.json) et [résultats ML](../livrables/preuves/forecast_metrics_latest.json)
 
 ## Recette des quatre sprints de la feuille de route
@@ -170,3 +170,7 @@ La vérification M5 a relu **60 980 lignes de soumission**, **642 600 lignes RMS
 
 Le [dossier de rendu](../livrables/Rendu_enseignant.md) rassemble le rapport technique, le support de soutenance, la fiche de contribution, la démo hors ligne et les procédures de reproduction. Le code et les preuves couvrent les cinq sprints. Le parcours complet sur la VM reste mesuré sur 100 séries, la montée Spark sur 1 000 séries et le benchmark indépendant sur les 30 490 séries M5.
 
+
+## Independent GitHub reproduction, 20 December 2026
+
+All seven verification checks were completed in an isolated checkout. See [the clean reproduction procedure](CLEAN_REPRODUCTION.md) and [the dated evidence](../livrables/preuves/clean-reproduction-20261220/).

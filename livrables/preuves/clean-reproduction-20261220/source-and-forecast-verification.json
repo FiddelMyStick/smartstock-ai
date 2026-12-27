@@ -1,0 +1,74 @@
+{
+  "analytical": {
+    "source_rows": 191300,
+    "silver_unique": 191300,
+    "cube_rows": 7656,
+    "units": 202130,
+    "revenue_known_price": 726414.24,
+    "missing_price_units": 0,
+    "missing_price_rows": 30940,
+    "product_keys": 100,
+    "store_keys": 1,
+    "date_keys": 1913,
+    "replay_overlap": 20,
+    "example_event_id": "ad5c98e4c9a9470a98c00ee08a504e88afa3b0874278e57541a9550ad445e1d5",
+    "quarantined_rows": 1
+  },
+  "forecast": {
+    "train_start": "2011-02-27",
+    "train_end": "2016-02-28",
+    "validation_start": "2016-02-29",
+    "validation_end": "2016-03-27",
+    "test_start": "2016-03-28",
+    "test_end": "2016-04-24",
+    "metrics": {
+      "lag_7_baseline": {
+        "mae": 1.435,
+        "rmse": 3.776714369471357,
+        "wape": 1.1589270262474762
+      },
+      "linear_regression": {
+        "mae": 1.1391706006005038,
+        "rmse": 2.6274356934442507,
+        "wape": 0.920010868670727
+      },
+      "random_forest": {
+        "mae": 1.14478936091285,
+        "rmse": 2.659543247658434,
+        "wape": 0.9245486618275109
+      }
+    },
+    "validation_metrics": {
+      "lag_7_baseline": {
+        "mae": 1.3392857142857142,
+        "rmse": 3.302812654173928,
+        "wape": 1.1822194199243379
+      },
+      "linear_regression": {
+        "mae": 1.0930778326859836,
+        "rmse": 2.393688678162477,
+        "wape": 0.964885854829998
+      },
+      "random_forest": {
+        "mae": 1.0847064950384693,
+        "rmse": 2.410403726325015,
+        "wape": 0.9574962755698975
+      }
+    },
+    "selected_model": "random_forest",
+    "model_run_id": "c2f51737ec8847c5ba9ca119aede7166",
+    "forecast_rows": 100,
+    "forecast_date": "2016-04-25",
+    "risk_example": {
+      "item_id": "HOBBIES_1_019",
+      "store_id": "CA_1",
+      "forecast_qty": 9.559053995649197,
+      "simulated_on_hand": 20,
+      "coverage_days": 2.092257247328344,
+      "alert_threshold_days": 3,
+      "risk_level": "high",
+      "scenario_days": 2,
+      "mean_observed_demand": 9.785714285714286
+    }
+  }
+}

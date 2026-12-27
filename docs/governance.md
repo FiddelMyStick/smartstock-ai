@@ -50,7 +50,7 @@ flowchart LR
 - The replay schema contains no customer identifier. No new personal data is collected.
 - Replay records remain labeled `m5_replay`; the project never presents them as live store transactions.
 - The forecast job compares lag-7, Linear Regression and Random Forest on a date-based holdout. It publishes next-day estimates for the bounded sample only.
-- Simulated on-hand is calculated as 14 times the forecast quantity. Coverage and risk thresholds are demo assumptions, not replenishment advice.
+- Simulated on-hand is the rounded product of the observed 28-day average and a deterministic 1–10 days of stock. Coverage divides simulated on-hand by the forecast when demand is positive. Coverage and risk thresholds are demo assumptions, not replenishment advice.
 
 ## Access and security controls
 

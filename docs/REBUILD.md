@@ -59,9 +59,17 @@ chmod +x scripts/stack-up.sh scripts/stack-status.sh scripts/stack-down.sh
 
 Confirm the required services are healthy, including PostgreSQL, Kafka, Kafka Connect, Spark, Airflow, the dashboard and OpenMetadata. `stack-up.sh` starts the long-running Spark streaming consumer; it may initially be idle while waiting for CDC events.
 
-## 4. Replay controlled CDC events
+## 4. Seed Bronze and replay controlled CDC events
 
-With the streaming consumer running, publish 20 synthetic M5 events, including the deliberately invalid negative-quantity example:
+On a fresh checkout, the replay reads the batch Bronze Delta table. First stop the streaming consumer to free Spark resources, seed the batch Bronze table, then restart the consumer:
+
+```bash
+docker compose -p smartstock-ai stop spark-streaming
+docker compose -p smartstock-ai --profile '*' run --rm -T spark-batch
+docker compose -p smartstock-ai --profile '*' up -d spark-streaming
+```
+
+With the streaming consumer running, publish 20 replayed M5 events plus one deliberately invalid synthetic negative-quantity record:
 
 ```bash
 docker compose -p smartstock-ai --profile '*' run --rm -T \

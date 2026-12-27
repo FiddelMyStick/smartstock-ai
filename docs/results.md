@@ -11,6 +11,7 @@ The following state was observed on the project VM, after migrating into the can
 | OpenMetadata | Registration reported 15 tables and 14 lineage edges (updated from 14 tables / 13 edges in the `2026-12-12` `recette_services.json` snapshot once `quarantine.sales` was registered). |
 | CDC stream | Controlled replay produced 20 synthetic events; active Bronze row count stayed constant at 21 across Delta versions 4 â†’ 5 â†’ 7. |
 | Final HTTP recette (`2026-12-13`) | All 7 services returned HTTP `200` (`fastapi`, `airflow`, `superset`, `grafana`, `prometheus`, `mlflow`, `openmetadata`); 0 browser JS errors. |
+| Clean independent reproduction (`2026-12-20`) | Rebuilt in an isolated checkout; 191,300 Silver rows remained unique, 20 replay events matched the batch, one invalid row was quarantined, and the 100-series forecast verification completed. |
 
 These are operator-observed VM results from this project session. A successful past run does not imply that services are currently running.
 

@@ -1,0 +1,4 @@
+smartstock_admin|t|t
+smartstock_cdc|f|t
+smartstock_replay|f|f
+21|21

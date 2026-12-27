@@ -1,0 +1,31 @@
+{
+  "http_status": {
+    "dashboard": 200,
+    "airflow": 200,
+    "superset": 200,
+    "grafana": 200,
+    "prometheus": 200,
+    "mlflow": 200,
+    "openmetadata": 200
+  },
+  "mlflow_candidates_verified": 3,
+  "mlflow_model_run_id": "c2f51737ec8847c5ba9ca119aede7166",
+  "mlflow_artifact_entries": [
+    "spark_model/metadata",
+    "spark_model/stages"
+  ],
+  "grafana_panels": 9,
+  "probe_status": {
+    "kafka:9092": 1.0,
+    "http://dashboard:8501/health": 1.0,
+    "http://spark-master:8080": 1.0,
+    "postgres-source:5432": 1.0,
+    "http://airflow:8080/api/v2/monitor/health": 1.0,
+    "http://kafka-connect:8083/connectors": 1.0,
+    "http://mlflow-server:5000/health": 1.0,
+    "http://superset:8088/health": 1.0
+  },
+  "catalog_tables": 15,
+  "catalog_scenario": "smartstock.lakehouse.gold.replenishment_scenarios",
+  "env_mode": "0600"
+}

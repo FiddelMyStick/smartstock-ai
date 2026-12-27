@@ -25,6 +25,7 @@ scrape_configs:
           - http://dashboard:8501/health
           - http://spark-master:8080
           - http://airflow:8080/api/v2/monitor/health
+          - http://superset:8088/health
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target

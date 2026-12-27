@@ -1,0 +1,20 @@
+services:
+  postgresql:
+    container_name: ${SMARTSTOCK_CATALOG_POSTGRES_NAME:-smartstock-validation-catalog-postgresql}
+    volumes: !override
+      - ./data/openmetadata/isolated-db:/var/lib/postgresql/data
+  elasticsearch:
+    container_name: ${SMARTSTOCK_CATALOG_ELASTICSEARCH_NAME:-smartstock-validation-catalog-elasticsearch}
+  execute-migrate-all:
+    container_name: ${SMARTSTOCK_CATALOG_MIGRATE_NAME:-smartstock-validation-catalog-migrate}
+  openmetadata-server:
+    container_name: ${SMARTSTOCK_CATALOG_SERVER_NAME:-smartstock-validation-catalog-server}
+    ports: !override
+      - "${OPENMETADATA_PORT:-18585}:8585"
+  ingestion:
+    container_name: ${SMARTSTOCK_CATALOG_INGESTION_NAME:-smartstock-validation-catalog-ingestion}
+networks:
+  app_net:
+    ipam:
+      config: !override
+        - subnet: ${SMARTSTOCK_CATALOG_SUBNET:-172.16.242.0/24}

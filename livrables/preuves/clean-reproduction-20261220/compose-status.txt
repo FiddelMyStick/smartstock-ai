@@ -1,0 +1,14 @@
+airflow Up 14 minutes 127.0.0.1:8080->8080/tcp
+bi-db Up 14 minutes (healthy) 5432/tcp
+blackbox-exporter Up 14 minutes 9115/tcp
+dashboard Up 14 minutes (healthy) 127.0.0.1:8501->8501/tcp
+grafana Up 14 minutes 127.0.0.1:3000->3000/tcp
+kafka Up 14 minutes (healthy) 9092/tcp
+kafka-connect Up 14 minutes (healthy) 8778/tcp, 127.0.0.1:8083->8083/tcp, 9092/tcp
+mlflow-server Up 14 minutes (healthy) 127.0.0.1:5000->5000/tcp
+postgres-source Up 14 minutes (healthy) 127.0.0.1:5433->5432/tcp
+prometheus Up 8 minutes 127.0.0.1:9090->9090/tcp
+spark-master Up 14 minutes 127.0.0.1:8081->8080/tcp
+spark-streaming Up Less than a second
+spark-worker Up 14 minutes
+superset Up 14 minutes (healthy) 127.0.0.1:8088->8088/tcp
