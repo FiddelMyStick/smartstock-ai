@@ -1,7 +1,6 @@
 # Dossier de rendu SmartStock AI
 
-- [Rapport technique PDF](Rapport_technique_SmartStock_AI.pdf) et [version Word](Rapport_technique_SmartStock_AI.docx).
-- [Présentation PowerPoint](Soutenance_SmartStock_AI.pptx) et [parcours de soutenance](Soutenance.md).
+- [Rapport technique PDF](Rapport_technique_SmartStock_AI.pdf).
 - [Interface interactive autonome, Sprint 5](Interface_SmartStock_AI_Sprint_5.html).
 - [Procédure de reproduction indépendante](../docs/CLEAN_REPRODUCTION.md).
 - [Preuves de reproduction indépendante](preuves/clean-reproduction-20261220/).
