@@ -71,7 +71,7 @@ La recette à J+1 couvre les 100 séries CA_1 et les dates listées ci-dessus. L
 
 ### Livrables
 
-- [Rapport technique](../livrables/Rapport_technique_SmartStock_AI.docx)
+- [Rapport technique](../livrables/Rapport_technique_SmartStock_AI.pdf)
 - [About the folder livrables](../livrables/About_this_folder.md)
 - [Procédure de reproduction indépendante](CLEAN_REPRODUCTION.md)
 - [Manifeste d’audit](../livrables/preuves/pipeline_audit_latest.json) et [résultats ML](../livrables/preuves/forecast_metrics_latest.json)
