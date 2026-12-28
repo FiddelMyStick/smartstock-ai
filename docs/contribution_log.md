@@ -19,18 +19,6 @@ Les chiffres suivants figurent dans le README et le plan existants. Ils correspo
 
 La régression linéaire réduit le MAE d’environ 14,7 % sur cet échantillon. Les événements CDC sont rejoués depuis l’historique M5 et les niveaux de stock sont simulés.
 
-# TODO
-## Travaux de finalisation
-
-1. Reproduire la démo à partir d’un checkout et d’une configuration propres. Vérifier les sorties Delta, le parcours d’une vente rejouée, la quarantaine et l’absence de double comptage après relance.
-2. Vérifier le cube et les chiffres d’affaires à partir des données sources. Contrôler les clés produit, magasin et date ainsi que le traitement des prix manquants.
-3. Rendre explicites les périodes d’entraînement, de validation et de test. Comparer J−7, la régression linéaire et la forêt aléatoire sur les mêmes dates avec le MAE et le RMSE. Consigner les résultats et les paramètres dans MLflow.
-4. Vérifier la publication des prévisions à J+1 et tracer le calcul d’une alerte sur stock simulé avec ses valeurs d’entrée et son seuil.
-5. Vérifier les tâches finies, les relances et l’échec contrôlé dans Airflow. Garder le consommateur streaming dans un service indépendant.
-6. Couvrir les quatre vues métier du cahier des charges dans Superset. Ajouter les métriques et alertes techniques manquantes dans Prometheus et Grafana. Vérifier le catalogue et les mesures de gouvernance, de sécurité et de protection des données.
-7. Répéter la démonstration et rassembler le dépôt, le rapport technique, la présentation, les preuves et la fiche de contribution.
-# TODO
-
 ## Journal des vérifications
 
 | Vérification | État | Preuve |
@@ -84,7 +72,7 @@ La recette à J+1 couvre les 100 séries CA_1 et les dates listées ci-dessus. L
 ### Livrables
 
 - [Rapport technique](../livrables/Rapport_technique_SmartStock_AI.docx)
-- [Présentation de soutenance](../livrables/Soutenance.md)
+- [About the folder livrables](../livrables/About_this_folder.md)
 - [Procédure de reproduction indépendante](CLEAN_REPRODUCTION.md)
 - [Manifeste d’audit](../livrables/preuves/pipeline_audit_latest.json) et [résultats ML](../livrables/preuves/forecast_metrics_latest.json)
 
@@ -168,7 +156,7 @@ La recette finale du 13 décembre 2026 a vérifié la configuration Docker Compo
 
 La vérification M5 a relu **60 980 lignes de soumission**, **642 600 lignes RMSSE**, **180 lignes de résultats par niveau et fenêtre** et **1 120 lignes de couverture des prix**. Les preuves Airflow ont confirmé **12 tâches réussies**, **11 relevés d’étape**, **huit tâches bloquées** lors de l’essai strict et les **quatre empreintes de publication** intactes après le rejet.
 
-Le [dossier de rendu](../livrables/Rendu_enseignant.md) rassemble le rapport technique, le support de soutenance, la fiche de contribution, la démo hors ligne et les procédures de reproduction. Le code et les preuves couvrent les cinq sprints. Le parcours complet sur la VM reste mesuré sur 100 séries, la montée Spark sur 1 000 séries et le benchmark indépendant sur les 30 490 séries M5.
+Le [dossier de rendu](../livrables/About_this_folder.md) rassemble le rapport technique, la fiche de contribution, la démo hors ligne et les procédures de reproduction. Le code et les preuves couvrent les cinq sprints. Le parcours complet sur la VM reste mesuré sur 100 séries, la montée Spark sur 1 000 séries et le benchmark indépendant sur les 30 490 séries M5.
 
 
 ## Independent GitHub reproduction, 20 December 2026
