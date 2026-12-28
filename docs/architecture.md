@@ -32,6 +32,14 @@ Gold tables live under `gold/`: `daily_sales`, `dim_product`, `dim_store`, `dim_
 
 Predict next-day quantity for each product/store pair. Candidate features are current quantity, price/price change, weekday/month, `lag_7`, `lag_28`, and prior-only rolling means. Split the latest 28 labeled dates from earlier training dates. Compare Linear Regression and Random Forest with the seven-day lag baseline. The current bounded run selected Linear Regression on MAE (1.139 versus 1.143 Random Forest and 1.336 baseline). Log metrics, parameters, feature names, the date window and the selected Spark model in MLflow. Re-run evaluation if the sample or code changes.
 
+The implementation currently trains:
+
+- A seven-day seasonal-naive baseline
+- Linear Regression with 50 iterations, regularization `0.1`, and invalid feature values kept
+- Random Forest with 40 trees, maximum depth `8`, and seed `42`
+
+The validation window selects the candidate with the lowest validation MAE. The selected model is refit on all eligible rows through the latest labeled date. It then predicts one day for each of the 100 latest product/store observations and logs the selected model artifact to MLflow. The 28-day and 7-day holdout values in the submitted evidence must be read separately from the 100-series next-day demonstration.
+
 ## Stock-risk contract
 
-On-hand stock is simulated as 14 times the next-day forecast. Coverage days are simulated on-hand divided by forecast demand; tiers are high below 3 days, medium below 7 days, low at 7 days or above, and `no_demand` when forecast is zero. These are illustrative thresholds only. Every dashboard stock label says simulated.
+On-hand stock is simulated as the rounded product of observed 28-day mean demand and a deterministic 1–10 days-of-stock scenario. Coverage days are simulated on-hand divided by forecast demand; tiers are high below 3 days, medium below 7 days, low at 7 days or above, and `no_demand` when forecast is zero. The replenishment UI also computes user-adjustable lead days, target after-arrival coverage, on-hand override, on-order quantity, suggested order and shortage before delivery. These are illustrative what-if assumptions only. Every dashboard stock label says simulated.

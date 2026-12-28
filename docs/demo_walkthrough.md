@@ -27,6 +27,25 @@ Before a demo, confirm Docker DNS and data counts:
 docker exec smartstock-ai-airflow-1 getent hosts mlflow-server spark-master spark-worker
 docker exec smartstock-ai-kafka-connect-1 curl -fsS \
   http://localhost:8083/connectors/smartstock-sales-postgres/status
+
+## Why only one new day is visible
+
+A direct PostgreSQL insert is deliberately a one-row controlled CDC demonstration. The command below inserts or updates exactly one business key:
+
+- date: `2016-04-25`
+- store: `CA_1`
+- product: `HOBBIES_1_019`
+- quantity: `15`
+
+It does not ask the M5 generator to create a week or additional series. It is not an M5 sales prediction. It is a synthetic replay event inserted into the PostgreSQL change-log source.
+
+The M5 data already contains its large historical scope:
+
+- 100 product/store series: `100 × 1,913` dates = `191,300` integrated demo rows
+- full M5 archive: `30,490` product/store series
+- each full-series row is a distinct combination of store and product, not a separate day
+
+A whole week can be demonstrated with seven synthetic inserts, but each insert must have a distinct business key and `event_id`. The existing replay helper already provides the safer method: it selects 20 real historical M5 rows from Batch Bronze and replays them into PostgreSQL. Use that for a reproducible demo instead of manually inventing a batch.
 ```
 
 ## 1. Show the end-to-end run
